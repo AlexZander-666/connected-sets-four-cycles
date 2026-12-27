@@ -1,0 +1,80 @@
+replaying Base42
+Base42 user=0.55 sys=1.49 wall=2.05 maxrss_kib=1520028 status=0
+replaying Bound42
+Bound42 user=0.65 sys=1.40 wall=2.07 maxrss_kib=1525160 status=0
+replaying Graph42
+Graph42 user=0.54 sys=1.44 wall=2.00 maxrss_kib=1520156 status=0
+replaying Count42
+Count42 user=0.47 sys=1.47 wall=1.96 maxrss_kib=1520052 status=0
+replaying Join42
+Join42 user=0.54 sys=1.51 wall=2.06 maxrss_kib=1520448 status=0
+replaying Parity42
+Parity42 user=0.51 sys=1.49 wall=2.01 maxrss_kib=1520584 status=0
+replaying Pair42
+Pair42 user=0.53 sys=1.46 wall=2.01 maxrss_kib=1520644 status=0
+replaying Cycle42
+Cycle42 user=0.54 sys=1.54 wall=2.09 maxrss_kib=1521256 status=0
+replaying Block42
+Block42 user=0.51 sys=1.63 wall=2.15 maxrss_kib=1520680 status=0
+replaying Partition42
+Partition42 user=0.54 sys=1.50 wall=2.06 maxrss_kib=1521852 status=0
+replaying Tree42
+Tree42 user=0.52 sys=1.49 wall=2.03 maxrss_kib=1523860 status=0
+replaying Rename42
+Rename42 user=0.53 sys=1.44 wall=1.99 maxrss_kib=1522280 status=0
+replaying Glue42
+Glue42 user=0.48 sys=1.39 wall=1.88 maxrss_kib=1523948 status=0
+replaying Cuts42
+Cuts42 user=0.53 sys=1.38 wall=1.92 maxrss_kib=1524244 status=0
+replaying Bundle42
+Bundle42 user=0.48 sys=1.55 wall=2.05 maxrss_kib=1524808 status=0
+replaying Atom42
+Atom42 user=0.50 sys=1.37 wall=1.89 maxrss_kib=1524940 status=0
+replaying Local42
+Local42 user=0.53 sys=1.52 wall=2.07 maxrss_kib=1525716 status=0
+replaying Pack42
+Pack42 user=0.56 sys=1.48 wall=2.06 maxrss_kib=1525892 status=0
+replaying Size42
+Size42 user=0.55 sys=1.50 wall=2.06 maxrss_kib=1526200 status=0
+replaying Tally42
+Tally42 user=0.63 sys=1.46 wall=2.10 maxrss_kib=1526788 status=0
+replaying Build42
+Build42 user=0.51 sys=1.59 wall=2.11 maxrss_kib=1525088 status=0
+replaying Sharp42
+Sharp42 user=0.58 sys=1.53 wall=2.12 maxrss_kib=1527556 status=0
+replaying Iso42
+Iso42 user=0.57 sys=1.44 wall=2.02 maxrss_kib=1527556 status=0
+replaying Invariant42
+Invariant42 user=0.55 sys=1.41 wall=1.97 maxrss_kib=1528408 status=0
+replaying Classes42
+Classes42 user=0.49 sys=1.39 wall=1.89 maxrss_kib=1528484 status=0
+replaying Result42
+Result42 user=0.51 sys=1.47 wall=1.99 maxrss_kib=1526936 status=0
+replaying Forest42
+Forest42 user=0.46 sys=1.50 wall=1.97 maxrss_kib=1529148 status=0
+replaying Branch42
+Branch42 user=0.54 sys=1.42 wall=1.97 maxrss_kib=1529476 status=0
+replaying Arm42
+Arm42 user=0.51 sys=1.43 wall=1.96 maxrss_kib=1529464 status=0
+replaying Arms42
+Arms42 user=0.46 sys=1.41 wall=1.88 maxrss_kib=1530008 status=0
+replaying Theta42
+Theta42 user=0.51 sys=1.43 wall=1.96 maxrss_kib=1527196 status=0
+replaying PathCount42
+PathCount42 user=0.45 sys=1.55 wall=2.01 maxrss_kib=1529924 status=0
+replaying Decompose42
+Decompose42 user=0.57 sys=1.43 wall=2.02 maxrss_kib=1530884 status=0
+replaying Main42
+Main42 user=0.47 sys=1.40 wall=1.89 maxrss_kib=1530420 status=0
+replaying Interface42
+Interface42 user=0.51 sys=1.74 wall=2.27 maxrss_kib=1722080 status=0
+replaying Walk42
+Walk42 user=0.52 sys=1.45 wall=1.99 maxrss_kib=1725540 status=0
+replaying Original42
+Original42 user=0.55 sys=1.53 wall=2.10 maxrss_kib=1725788 status=0
+replaying Rotate42
+Rotate42 user=0.48 sys=1.46 wall=1.96 maxrss_kib=1725928 status=0
+replaying FourCycles42
+FourCycles42 user=0.54 sys=1.69 wall=2.24 maxrss_kib=1724460 status=0
+replaying Audit
+replaying Release

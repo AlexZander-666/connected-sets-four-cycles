@@ -1,0 +1,5 @@
+'Readback.stated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.no_order_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.sharp_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.distinct_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.label_edges' depends on axioms: [propext, Classical.choice, Quot.sound]

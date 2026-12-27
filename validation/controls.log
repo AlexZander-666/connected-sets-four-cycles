@@ -1,0 +1,12 @@
+normal accept
+linebreak accept
+wrong reject
+unexpected reject
+truncated reject
+missing reject
+missing type reject
+duplicated reject
+wrong order reject
+orphan reject
+normal again accept
+lost prime reject

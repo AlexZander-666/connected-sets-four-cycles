@@ -1,0 +1,1147 @@
+Four.relocate {a b u v : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (_hu : 1 ≤ u) (hv : 1 ≤ v) :
+  a * u + b * v < a * b * u + v ∨ a * u + b * v < u + a * b * v
+'Four.relocate' depends on axioms: [propext, Quot.sound]
+Four.degree_two {p h s q d : ℕ} (hp : 3 ≤ p) (hq : 4 ≤ q) (hd : 1 ≤ d) (hh : h + 2 ^ (p - 2) ≤ 2 ^ p + 1)
+  (hs : s < 2 ^ p) : q * h + s < q * 2 ^ p + p + d
+'Four.degree_two' depends on axioms: [propext, Quot.sound]
+Four.degree_three {p h s q : ℕ} (hp : 3 ≤ p) (hq : 4 ≤ q) (hh : h + 2 ^ (p - 3) ≤ 2 ^ p + 1)
+  (hs : s ≤ 2 ^ (p - 1) + (p - 1)) :
+  q * h + s ≤ q * 2 ^ p + p + 3 ∧ (q * h + s = q * 2 ^ p + p + 3 → s = 2 ^ (p - 1) + (p - 1) ∧ (p = 3 ∨ q = 4))
+'Four.degree_three' depends on axioms: [propext, Quot.sound]
+Four.shorten {q : ℕ} (k : ℕ) (hq : 4 ≤ q) :
+  q * (2 + (k + 4) * (k + 3)) + (k + 4) * (k + 3) < 2 * q * (2 + (k + 3) * (k + 2)) + 2 + (k + 3) * (k + 2)
+'Four.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.exceptional (q : ℕ) : (q * 15 + 11 ≤ q * 16 + 7 ↔ 4 ≤ q) ∧ (q * 15 + 11 = q * 16 + 7 ↔ q = 4)
+'Four.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.diamond_value (t : ℕ) : 8 * 4 * 2 ^ t + (6 + 3 + t) = Four.target (t + 5) 4
+'Four.diamond_value' depends on axioms: [propext]
+Four.cactus_value (t : ℕ) : 4 ^ 4 * 2 ^ t + (4 * 3 + t) = Four.target (t + 8) 4
+'Four.cactus_value' depends on axioms: [propext]
+Four.extra_value : 15 * 4 + (11 + 3) = Four.target 6 4
+'Four.extra_value' depends on axioms: [propext]
+Four.On.sub.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S e : Finset α} (h : Four.On E S) (he : e ∈ E) :
+  e ⊆ S
+'Four.On.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.mono.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} {S : Finset α} (h : Four.On E S) (s : F ⊆ E) :
+  Four.On F S
+'Four.On.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.widen.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S T : Finset α} (h : Four.On E S) (s : S ⊆ T) :
+  Four.On E T
+'Four.On.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.iff_sub.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} :
+  Four.On E S ↔ E ⊆ Finset.powersetCard 2 S
+'Four.On.iff_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.edge_info.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (h : Four.On E S)
+  (e : Four.adj E x y) : x ∈ S ∧ y ∈ S ∧ x ≠ y
+'Four.edge_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.adj.flip.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {x y : α} (h : Four.adj E x y) : Four.adj E y x
+'Four.adj.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_nb.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} :
+  y ∈ Four.nb E S x ↔ y ∈ S ∧ Four.adj E x y
+'Four.mem_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.adj_clip.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} :
+  Four.adj (Four.clip E S) x y ↔ Four.adj E x y ∧ x ∈ S ∧ y ∈ S
+'Four.adj_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.restrict.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.On E S)
+  (T : Finset α) : Four.On (Four.clip E T) T
+'Four.On.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.clip_sub.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (S : Finset α) : Four.clip E S ⊆ E
+'Four.clip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.clip_eq.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.On E S) :
+  Four.clip E S = E
+'Four.clip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.clip_inter.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (A B : Finset α) :
+  Four.clip (Four.clip E A) B = Four.clip E (A ∩ B)
+'Four.clip_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.clip_small.{u_1} {α : Type u_1} [DecidableEq α] {S T : Finset α} (E : Four.Edges α) (h : T ⊆ S) :
+  Four.clip (Four.clip E S) T = Four.clip E T
+'Four.clip_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Flat.mono.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S T : Finset α} {f : α → Prop}
+  (h : Four.Flat E S f) (s : T ⊆ S) : Four.Flat E T f
+'Four.Flat.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.link_refl.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (S : Finset α) (x : α) : Four.Link E S x x
+'Four.link_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Link.symm.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α}
+  (h : Four.Link E S x y) : Four.Link E S y x
+'Four.Link.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Link.trans.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y z : α}
+  (h : Four.Link E S x y) (g : Four.Link E S y z) : Four.Link E S x z
+'Four.Link.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Link.mono.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S T : Finset α} {x y : α}
+  (h : Four.Link E S x y) (s : S ⊆ T) : Four.Link E T x y
+'Four.Link.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.adj.link.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (h : Four.adj E x y)
+  (a : x ∈ S) (b : y ∈ S) : Four.Link E S x y
+'Four.adj.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.conn_of_root.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (a : r ∈ S)
+  (h : ∀ y ∈ S, Four.Link E S r y) : Four.Conn E S
+'Four.conn_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.conn_congr.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} {S : Finset α}
+  (h : ∀ x ∈ S, ∀ y ∈ S, Four.adj E x y ↔ Four.adj F x y) : Four.Conn E S ↔ Four.Conn F S
+'Four.conn_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.conn_clip.{u_1} {α : Type u_1} [DecidableEq α] {S T : Finset α} (E : Four.Edges α) (s : T ⊆ S) :
+  Four.Conn (Four.clip E S) T ↔ Four.Conn E T
+'Four.conn_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.conn_single.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (r : α) : Four.Conn E {r}
+'Four.conn_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.conn_pair.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {x y : α} (h : Four.adj E x y) :
+  Four.Conn E {x, y}
+'Four.conn_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.union.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α} (a : Four.Conn E A)
+  (b : Four.Conn E B) (ar : r ∈ A) (br : r ∈ B) : Four.Conn E (A ∪ B)
+'Four.Conn.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.attach.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (h : Four.Conn E S)
+  (hx : x ∈ S) (e : Four.adj E x y) : Four.Conn E (insert y S)
+'Four.Conn.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_comp.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} :
+  y ∈ Four.comp E S x ↔ y ∈ S ∧ Four.Link E S x y
+'Four.mem_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_comp_self.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {x : α} (E : Four.Edges α) (hx : x ∈ S) :
+  x ∈ Four.comp E S x
+'Four.mem_comp_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.comp_sub.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (S : Finset α) (x : α) : Four.comp E S x ⊆ S
+'Four.comp_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.comp_closed.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y z : α}
+  (hx : y ∈ Four.comp E S x) (hz : z ∈ S) (e : Four.adj E y z) : z ∈ Four.comp E S x
+'Four.comp_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.comp_conn.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {x : α} (E : Four.Edges α) (hx : x ∈ S) :
+  Four.Conn E (Four.comp E S x)
+'Four.comp_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.cross.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (h : Four.Conn E S)
+  (f : α → Prop) (hx : x ∈ S) (fx : f x) (hy : y ∈ S) (fy : ¬f y) : ∃ a ∈ S, ∃ b ∈ S, f a ∧ ¬f b ∧ Four.adj E a b
+'Four.Conn.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.has_adj.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (h : Four.Conn E S)
+  (hx : x ∈ S) (hy : y ∈ S) (ne : x ≠ y) : ∃ z ∈ S, x ≠ z ∧ Four.adj E x z
+'Four.Conn.has_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_family.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S T : Finset α} :
+  T ∈ Four.family E S ↔ T ⊆ S ∧ Four.Conn E T
+'Four.mem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_hit.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S T : Finset α} {r : α} :
+  T ∈ Four.hit E S r ↔ T ⊆ S ∧ Four.Conn E T ∧ r ∈ T
+'Four.mem_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.count_split.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (S : Finset α) (r : α) :
+  Four.N E S = Four.H E S r + Four.N E (S.erase r)
+'Four.count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_choices.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {T X : Finset α} {r : α} :
+  T ∈ Four.choices E X r ↔ T ⊆ X ∧ Four.Conn E (insert r T)
+'Four.mem_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_eq.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : α} (E : Four.Edges α) (hr : r ∉ X) :
+  Four.H E (insert r X) r = (Four.choices E X r).card
+'Four.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_pos.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {r : α} (E : Four.Edges α) (hr : r ∈ S) :
+  0 < Four.H E S r
+'Four.H_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.H_two.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r x : α} (c : Four.Conn E S)
+  (hr : r ∈ S) (hx : x ∈ S) (n : x ≠ r) : 2 ≤ Four.H E S r
+'Four.Conn.H_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_lt.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (S : Finset α) : Four.N E S < 2 ^ S.card
+'Four.N_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_congr.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} {S : Finset α}
+  (h : ∀ x ∈ S, ∀ y ∈ S, Four.adj E x y ↔ Four.adj F x y) : Four.N E S = Four.N F S
+'Four.N_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_clip.{u_1} {α : Type u_1} [DecidableEq α] {S T : Finset α} (E : Four.Edges α) (h : T ⊆ S) :
+  Four.N (Four.clip E S) T = Four.N E T
+'Four.N_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_clip.{u_1} {α : Type u_1} [DecidableEq α] {S T : Finset α} (E : Four.Edges α) (h : T ⊆ S) (r : α) :
+  Four.H (Four.clip E S) T r = Four.H E T r
+'Four.H_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.conn_hub.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (hr : r ∈ S)
+  (u : ∀ z ∈ S, z ≠ r → Four.adj E r z) : Four.Conn E S
+'Four.conn_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_full.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (hr : r ∉ X)
+  (u : ∀ z ∈ X, Four.adj E r z) : Four.H E (insert r X) r = 2 ^ X.card
+'Four.H_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_free.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α}
+  (g : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬Four.adj E x y) : Four.N E S = S.card
+'Four.N_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_star.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (hr : r ∉ X)
+  (u : ∀ z ∈ X, Four.adj E r z) (g : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ¬Four.adj E x y) :
+  Four.N E (insert r X) = 2 ^ X.card + X.card
+'Four.N_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.nb_sub.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (X : Finset α) (r : α) : Four.nb E X r ⊆ X
+'Four.nb_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_deficit.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : α} (E : Four.Edges α) (hr : r ∉ X) :
+  Four.H E (insert r X) r + 2 ^ (X.card - (Four.nb E X r).card) ≤ 2 ^ X.card + 1
+'Four.H_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Apart.symm.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X Y : Finset α} (h : Four.Apart E X Y) :
+  Four.Apart E Y X
+'Four.Apart.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Apart.mono.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B X Y : Finset α} (h : Four.Apart E X Y)
+  (a : A ⊆ X) (b : B ⊆ Y) : Four.Apart E A B
+'Four.Apart.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Apart.one_side.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {T X Y : Finset α} (h : Four.Apart E X Y)
+  (s : T ⊆ X ∪ Y) (c : Four.Conn E T) : T ⊆ X ∨ T ⊆ Y
+'Four.Apart.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Apart.N_sum.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X Y : Finset α} (h : Four.Apart E X Y) :
+  Four.N E (X ∪ Y) = Four.N E X + Four.N E Y
+'Four.Apart.N_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.symm.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) : Four.Join E B A r
+'Four.Join.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.left.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) : r ∈ A
+'Four.Join.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.right.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) : r ∈ B
+'Four.Join.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.uniq.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r x : α}
+  (j : Four.Join E A B r) (a : x ∈ A) (b : x ∈ B) : x = r
+'Four.Join.uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.separate.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) : Four.Apart E (A.erase r) (B.erase r)
+'Four.Join.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Apart.join.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X Y : Finset α} (h : Four.Apart E X Y)
+  (r : α) : Four.Join E (insert r X) (insert r Y) r
+'Four.Apart.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.small.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B X Y : Finset α} {r : α}
+  (j : Four.Join E A B r) (a : X ⊆ A) (b : Y ⊆ B) (x : r ∈ X) (y : r ∈ Y) : Four.Join E X Y r
+'Four.Join.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.connected_left.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (c : Four.Conn E (A ∪ B)) : Four.Conn E A
+'Four.Join.connected_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.cover_inter.{u_1} {α : Type u_1} [DecidableEq α] {A B T : Finset α} (s : T ⊆ A ∪ B) : T ∩ A ∪ T ∩ B = T
+'Four.cover_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.trace.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B T : Finset α} {r : α}
+  (j : Four.Join E A B r) (s : T ⊆ A ∪ B) (c : Four.Conn E T) (t : r ∈ T) : Four.Conn E (T ∩ A)
+'Four.Join.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.inter_union.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B X Y : Finset α} {r : α}
+  (j : Four.Join E A B r) (a : X ⊆ A) (b : Y ⊆ B) (x : r ∈ X) : (X ∪ Y) ∩ A = X
+'Four.Join.inter_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.product.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) : Four.H E (A ∪ B) r = Four.H E A r * Four.H E B r
+'Four.Join.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.sum.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α} (j : Four.Join E A B r) :
+  Four.N E ((A ∪ B).erase r) = Four.N E (A.erase r) + Four.N E (B.erase r)
+'Four.Join.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) :
+  Four.N E (A ∪ B) = Four.H E A r * Four.H E B r + (Four.N E (A.erase r) + Four.N E (B.erase r))
+'Four.Join.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_cut.{u_1} {α : Type u_1} {E : Four.Edges α} {f : α → Prop} {e : Finset α} :
+  e ∈ Four.cut E f ↔ e ∈ E ∧ Four.splits f e
+'Four.mem_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.splits_pair.{u_1} {α : Type u_1} [DecidableEq α] {x y : α} {f : α → Prop} : Four.splits f {x, y} ↔ ¬(f x ↔ f y)
+'Four.splits_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_cycles.{u_1} {α : Type u_1} {E C : Four.Edges α} : C ∈ Four.cycles E ↔ C ⊆ E ∧ Four.Circuit C
+'Four.mem_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.cycles_mono.{u_1} {α : Type u_1} {E F : Four.Edges α} (h : E ⊆ F) : Four.cycles E ⊆ Four.cycles F
+'Four.cycles_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.find_cycle.{u_1} {α : Type u_1} {E : Four.Edges α} (h : Finset.Nonempty E) (b : Four.balanced E) :
+  (Four.cycles E).Nonempty
+'Four.find_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.parity_xor.{u_1} {α : Type u_1} [DecidableEq α] (E F : Four.Edges α) (f : α → Prop) :
+  (Four.cut (symmDiff E F) f).card % 2 = ((Four.cut E f).card + (Four.cut F f).card) % 2
+'Four.parity_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.balanced.xor.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} (h : Four.balanced E)
+  (k : Four.balanced F) : Four.balanced (symmDiff E F)
+'Four.balanced.xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.xor_cycle.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} (h : Four.balanced E) (k : Four.balanced F)
+  (n : E ≠ F) : (Four.cycles (symmDiff E F)).Nonempty
+'Four.xor_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.flow_one.{u_1} {α : Type u_1} [DecidableEq α] (x y : α) : Four.Flow {{x, y}} x y
+'Four.flow_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Flow.add.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} {x y z : α} (h : Four.Flow E x y)
+  (k : Four.Flow F y z) : Four.Flow (symmDiff E F) x z
+'Four.Flow.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Flow.close.{u_1} {α : Type u_1} {E : Four.Edges α} {x : α} (h : Four.Flow E x x) : Four.balanced E
+'Four.Flow.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.xor_sub.{u_1} {α : Type u_1} [DecidableEq α] {E F R : Four.Edges α} (a : E ⊆ R) (b : F ⊆ R) : symmDiff E F ⊆ R
+'Four.xor_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Link.flow.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α}
+  (l : Four.Link E S x y) : ∃ P ⊆ Four.clip E S, Four.Flow P x y
+'Four.Link.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Flat.cut_empty.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {f : α → Prop}
+  (h : Four.Flat E S f) (a : Four.On E S) : Four.cut E f = ∅
+'Four.Flat.cut_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.balanced.no_single.{u_1} {α : Type u_1} {E : Four.Edges α} (b : Four.balanced E) (f : α → Prop) (e : Finset α) :
+  Four.cut E f ≠ {e}
+'Four.balanced.no_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.balanced.avoid_edge.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {S : Finset α} (b : Four.balanced C)
+  (h : C ⊆ E) (a : Four.On E S) {e : Finset α} (ec : e ∈ C) (l : Four.Conn E S) : Four.Conn (Finset.erase E e) S
+'Four.balanced.avoid_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.balanced.through.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} (h : Four.balanced E) {e : Finset α}
+  (he : e ∈ E) : ∃ C ∈ Four.cycles E, e ∈ C
+'Four.balanced.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.pair_inj.{u_1} {α : Type u_1} [DecidableEq α] {r x y : α} : {r, x} = {r, y} ↔ x = y
+'Four.pair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.balanced.partner.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r x : α}
+  (b : Four.balanced E) (g : Four.On E S) (e : Four.adj E r x) :
+  ∃ y ∈ S.erase r, Four.adj E r y ∧ x ≠ y ∧ Four.Link E (S.erase r) x y
+'Four.balanced.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.nb_mono.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} (s : F ⊆ E) (S : Finset α) (r : α) :
+  Four.nb F S r ⊆ Four.nb E S r
+'Four.nb_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.cycle_pair.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r x y : α} (g : Four.On E S)
+  (a : Four.adj E r x) (b : Four.adj E r y) (n : x ≠ y) (l : Four.Link E (S.erase r) x y) :
+  ∃ C ∈ Four.cycles E, Four.nb C S r = {x, y}
+'Four.cycle_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Circuit.row.{u_1} {α : Type u_1} [DecidableEq α] {C : Four.Edges α} {S : Finset α} {r x : α} (c : Four.Circuit C)
+  (g : Four.On C S) (a : Four.adj C r x) : ∃ y, x ≠ y ∧ Four.nb C S r = {x, y}
+'Four.Circuit.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Circuit.degree.{u_1} {α : Type u_1} [DecidableEq α] {C : Four.Edges α} {S : Finset α} {r x : α}
+  (c : Four.Circuit C) (g : Four.On C S) (a : Four.adj C r x) : (Four.nb C S r).card = 2
+'Four.Circuit.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.block_pairs.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (a : Four.On E S)
+  (_hr : r ∈ S) (c : Four.Conn E (S.erase r)) :
+  Finset.powersetCard 2 (Four.nb E S r) ⊆ Finset.image (fun C => Four.nb C S r) (Four.cycles E)
+'Four.block_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.choose_le.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (a : Four.On E S)
+  (hr : r ∈ S) (c : Four.Conn E (S.erase r)) : (Four.nb E S r).card.choose 2 ≤ Four.D E
+'Four.choose_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.degree_le.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (a : Four.On E S)
+  (b : Four.Block E S) (m : Four.D E ≤ 4) (hr : r ∈ S) : (Four.nb E S r).card ≤ 3
+'Four.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.end_mem.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {x y : α} (e : Four.adj E x y) : x ∈ Four.verts E
+'Four.end_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.endpoint.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x : α} (g : Four.On E S)
+  (hx : x ∈ Four.verts E) : ∃ y, Four.adj E x y
+'Four.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.verts_sub.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) :
+  Four.verts E ⊆ S
+'Four.On.verts_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.support.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) :
+  Four.On E (Four.verts E)
+'Four.On.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.nb_eq_support.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) (x : α) :
+  Four.nb E S x = Four.nb E (Four.verts E) x
+'Four.nb_eq_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.incident.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) (x : α) :
+  (Four.nb E S x).card = {e ∈ E | x ∈ e}.card
+'Four.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.parity_sum.{u_2} {β : Type u_2} (s : Finset β) (f g : β → ℕ) (h : ∀ i ∈ s, f i % 2 = g i % 2) :
+  (∑ i ∈ s, f i) % 2 = (∑ i ∈ s, g i) % 2
+'Four.parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.degrees_even.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (deg : ∀ x ∈ S, (Four.nb E S x).card % 2 = 0) : Four.balanced E
+'Four.degrees_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.fill_two.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (c : Four.Conn E S) (deg : ∀ x ∈ S, (Four.nb E S x).card ≤ 2) (sub : C ⊆ E) (a : Finset.Nonempty C)
+  (b : Four.balanced C) : C = E
+'Four.fill_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Circuit.conn.{u_1} {α : Type u_1} [DecidableEq α] {C : Four.Edges α} {S : Finset α} (h : Four.Circuit C)
+  (g : Four.On C S) : Four.Conn C (Four.verts C)
+'Four.Circuit.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.circuit_iff_simple.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) :
+  Four.Circuit E ↔ Four.IsSimpleCycle E
+'Four.circuit_iff_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.simple_count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) :
+  Four.D E = (Finset.filter Four.IsSimpleCycle (Finset.powerset E)).card
+'Four.simple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.outside_edge.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (c : Four.Conn E S) (a : Four.On C S) (b : Finset.Nonempty C) (n : C ≠ E) (sub : C ⊆ E) :
+  ∃ x ∈ Four.verts C, ∃ y, Four.adj E x y ∧ ¬Four.adj C x y
+'Four.outside_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.second_cycle.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (b : Four.Block E S) (h : C ∈ Four.cycles E) (n : C ≠ E) : ∃ F ∈ Four.cycles E, F ≠ C ∧ ∃ e ∈ C, e ∈ F
+'Four.second_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.clip_erase_edge.{u_1} {α : Type u_1} [DecidableEq α] (E : Four.Edges α) (T e : Finset α) :
+  Four.clip (Finset.erase E e) T = (Four.clip E T).erase e
+'Four.clip_erase_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.remove_pair.{u_1} {α : Type u_1} [DecidableEq α] {E F C : Four.Edges α} {e : Finset α} (a : C ∈ Four.cycles E)
+  (b : F ∈ Four.cycles E) (n : F ≠ C) (ce : e ∈ C) (fe : e ∈ F) : Four.D (Finset.erase E e) + 2 ≤ Four.D E
+'Four.remove_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.erase_free.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (g : Four.On E S)
+  (b : Four.Block E S) (m : Four.D E ≤ 4) (hr : r ∈ S) (d : (Four.nb E S r).card = 3) :
+  Four.cycles (Four.clip E (S.erase r)) = ∅
+'Four.erase_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.clip_no_root.{u_1} {α : Type u_1} [DecidableEq α] {C : Four.Edges α} {S : Finset α} (g : Four.On C S) (r : α)
+  (empty : Four.nb C S r = ∅) : C ⊆ Four.clip C (S.erase r)
+'Four.clip_no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.sub_clip_of_free.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} {S : Finset α} {r : α} (g : Four.On E S)
+  (s : F ⊆ E) (empty : Four.nb F S r = ∅) : F ⊆ Four.clip E (S.erase r)
+'Four.sub_clip_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.row_count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (g : Four.On E S)
+  (hr : r ∈ S) (c : Four.Conn E (S.erase r)) (a : Four.cycles (Four.clip E (S.erase r)) = ∅) :
+  Four.D E = (Four.nb E S r).card.choose 2
+'Four.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.block_three.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (g : Four.On E S)
+  (b : Four.Block E S) (m : Four.D E ≤ 4) (hr : r ∈ S) (d : (Four.nb E S r).card = 3) : Four.D E = 3
+'Four.block_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.block_dichotomy.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (b : Four.Block E S) (m : Four.D E ≤ 4) : Four.D E ≤ 1 ∨ Four.D E = 3
+'Four.block_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.edge_side.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α} {e : Finset α}
+  (j : Four.Join E A B r) (p : Four.On E (A ∪ B)) (he : e ∈ E) : e ⊆ A ∨ e ⊆ B
+'Four.Join.edge_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.edge_cover.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (p : Four.On E (A ∪ B)) : Four.clip E A ∪ Four.clip E B = E
+'Four.Join.edge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.descend.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (s : C ⊆ E) : Four.Join C A B r
+'Four.Join.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.restrict_balanced.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (p : Four.On E (A ∪ B)) (b : Four.balanced E) : Four.balanced (Four.clip E A)
+'Four.Join.restrict_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.cycle_side.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (p : Four.On E (A ∪ B)) (h : C ∈ Four.cycles E) :
+  C ∈ Four.cycles (Four.clip E A) ∨ C ∈ Four.cycles (Four.clip E B)
+'Four.Join.cycle_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.cycle_disjoint.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (p : Four.On E (A ∪ B)) : Disjoint (Four.cycles (Four.clip E A)) (Four.cycles (Four.clip E B))
+'Four.Join.cycle_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.cycles.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {r : α}
+  (j : Four.Join E A B r) (p : Four.On E (A ∪ B)) : Four.D E = Four.D (Four.clip E A) + Four.D (Four.clip E B)
+'Four.Join.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Star.count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (t : Four.Star E S r) :
+  Four.N E S = 2 ^ (S.card - 1) + (S.card - 1)
+'Four.Star.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.forest_cut.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (_g : Four.On E S)
+  (a : Four.cycles E = ∅) (h : Four.adj E x y) : ∃ f, f x ∧ ¬f y ∧ Four.Flat (Finset.erase E {x, y}) S f
+'Four.forest_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.bridge_bound.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (g : Four.On E S)
+  (h : Four.adj E x y) (f : α → Prop) (_fx : f x) (_fy : ¬f y) (k : Four.Flat (Finset.erase E {x, y}) S f) :
+  Four.N E S ≤ Four.N E (Finset.filter f S) + Four.N E ({z ∈ S | ¬f z}) + 2 ^ (S.card - 2)
+'Four.bridge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.pow_split {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) : 2 ^ a + 2 ^ b ≤ 2 ^ (a + b - 2) + 4
+'Four.pow_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.internal_strict.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α} (g : Four.On E S)
+  (a : Four.cycles E = ∅) (h : Four.adj E x y) (u : 2 ≤ (Four.nb E S x).card) (v : 2 ≤ (Four.nb E S y).card) :
+  Four.N E S < 2 ^ (S.card - 1) + (S.card - 1)
+'Four.internal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.exists_internal.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (c : Four.Conn E S) (p : 3 ≤ S.card) : ∃ x ∈ S, 2 ≤ (Four.nb E S x).card
+'Four.exists_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.tree_bound.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (c : Four.Conn E S) (p : 3 ≤ S.card) (a : Four.cycles E = ∅) :
+  Four.N E S ≤ 2 ^ (S.card - 1) + (S.card - 1) ∧ (Four.N E S = 2 ^ (S.card - 1) + (S.card - 1) → ∃ r, Four.Star E S r)
+'Four.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.image_inv.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) (S : Finset α) :
+  Finset.image (⇑σ.symm) (Finset.image (⇑σ) S) = S
+'Four.image_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.im_inj.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) :
+  Function.Injective (Finset.image ⇑σ)
+'Four.im_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.rename_inv.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β)
+  (E : Four.Edges α) : Four.rename σ.symm (Four.rename σ E) = E
+'Four.rename_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.rename_mono.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] {E F : Four.Edges α} (σ : α ≃ β) (s : F ⊆ E) :
+  Four.rename σ F ⊆ Four.rename σ E
+'Four.rename_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.rename.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {S : Finset α} (g : Four.On E S) (σ : α ≃ β) : Four.On (Four.rename σ E) (Finset.image (⇑σ) S)
+'Four.On.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.adj_rename.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α} {x y : α}
+  (σ : α ≃ β) : Four.adj (Four.rename σ E) (σ x) (σ y) ↔ Four.adj E x y
+'Four.adj_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.renamed.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {S : Finset α} (h : Four.Conn E S) (σ : α ≃ β) : Four.Conn (Four.rename σ E) (Finset.image (⇑σ) S)
+'Four.Conn.renamed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_rename_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) (E : Four.Edges α)
+  (S : Finset α) : Four.N E S ≤ Four.N (Four.rename σ E) (Finset.image (⇑σ) S)
+'Four.N_rename_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.N_rename.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) (E : Four.Edges α)
+  (S : Finset α) : Four.N (Four.rename σ E) (Finset.image (⇑σ) S) = Four.N E S
+'Four.N_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.image_erase'.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) (S : Finset α)
+  (x : α) : Finset.image (⇑σ) (S.erase x) = (Finset.image (⇑σ) S).erase (σ x)
+'Four.image_erase'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_rename.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) (E : Four.Edges α)
+  (S : Finset α) (x : α) : Four.H (Four.rename σ E) (Finset.image (⇑σ) S) (σ x) = Four.H E S x
+'Four.H_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.balanced.renamed.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  (b : Four.balanced E) (σ : α ≃ β) : Four.balanced (Four.rename σ E)
+'Four.balanced.renamed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Circuit.renamed.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {C : Four.Edges α}
+  (c : Four.Circuit C) (σ : α ≃ β) : Four.Circuit (Four.rename σ C)
+'Four.Circuit.renamed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.D_rename_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β)
+  (E : Four.Edges α) : Four.D E ≤ Four.D (Four.rename σ E)
+'Four.D_rename_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.D_rename.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (σ : α ≃ β) (E : Four.Edges α) :
+  Four.D (Four.rename σ E) = Four.D E
+'Four.D_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.mono_edges.{u_1} {α : Type u_1} [DecidableEq α] {E F : Four.Edges α} {S : Finset α} (h : Four.Conn E S)
+  (sub : E ⊆ F) : Four.Conn F S
+'Four.Conn.mono_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.union.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} (l : Four.On L A)
+  (r : Four.On R B) : Four.On (L ∪ R) (A ∪ B)
+'Four.On.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.meet_left.{u_1} {α : Type u_1} [DecidableEq α] {A B : Finset α} {r : α} (eq : A ∩ B = {r}) : r ∈ A
+'Four.meet_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.meet_right.{u_1} {α : Type u_1} [DecidableEq α] {A B : Finset α} {r : α} (eq : A ∩ B = {r}) : r ∈ B
+'Four.meet_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.in_meet.{u_1} {α : Type u_1} [DecidableEq α] {A B : Finset α} {x r : α} (eq : A ∩ B = {r}) (a : x ∈ A)
+  (b : x ∈ B) : x = r
+'Four.in_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_join.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (g : Four.On L A)
+  (h : Four.On R B) (eq : A ∩ B = {r}) : Four.Join (L ∪ R) A B r
+'Four.union_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_clip.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (g : Four.On L A)
+  (h : Four.On R B) (eq : A ∩ B = {r}) : Four.clip (L ∪ R) A = L
+'Four.union_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_clip'.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (g : Four.On L A)
+  (h : Four.On R B) (eq : A ∩ B = {r}) : Four.clip (L ∪ R) B = R
+'Four.union_clip'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_conn.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (l : Four.Conn L A)
+  (k : Four.Conn R B) (eq : A ∩ B = {r}) : Four.Conn (L ∪ R) (A ∪ B)
+'Four.union_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_D.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (g : Four.On L A)
+  (h : Four.On R B) (eq : A ∩ B = {r}) : Four.D (L ∪ R) = Four.D L + Four.D R
+'Four.union_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_N.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (g : Four.On L A)
+  (h : Four.On R B) (eq : A ∩ B = {r}) :
+  Four.N (L ∪ R) (A ∪ B) = Four.H L A r * Four.H R B r + (Four.N L (A.erase r) + Four.N R (B.erase r))
+'Four.union_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_H.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} (g : Four.On L A)
+  (h : Four.On R B) (eq : A ∩ B = {r}) : Four.H (L ∪ R) (A ∪ B) r = Four.H L A r * Four.H R B r
+'Four.union_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.best_exists.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Legal E S) :
+  ∃ F, Four.Best F S
+'Four.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.reroot.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {x r : α}
+  (j : Four.Join E A B r) (xA : x ∈ A) :
+  have σ := Equiv.swap r x;
+  A ∩ Finset.image (⇑σ) B = {x} ∧ A ∪ Finset.image (⇑σ) B = A ∪ B
+'Four.Join.reroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Best.root.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {x r : α}
+  (h : Four.Best E (A ∪ B)) (j : Four.Join E A B r) (xA : x ∈ A) (p : 2 ≤ Four.H E B r) : Four.H E A x ≤ Four.H E A r
+'Four.Best.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.out.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α} (h : Four.Side E S r X) :
+  r ∉ X
+'Four.Side.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.ins.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α} (h : Four.Side E S r X) :
+  X ⊆ S
+'Four.Side.ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.rest.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α}
+  (h : Four.Side E S r X) : r ∈ S \ X
+'Four.Side.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.cover.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α}
+  (h : Four.Side E S r X) : S \ X ∪ insert r X = S
+'Four.Side.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.join.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α}
+  (h : Four.Side E S r X) : Four.Join E (S \ X) (insert r X) r
+'Four.Side.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.with_root.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α}
+  (h : Four.Side E S r X) (c : Four.Conn E S) : Four.Conn E (insert r X)
+'Four.Side.with_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.touches.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α}
+  (h : Four.Side E S r X) (c : Four.Conn E S) : ∃ a ∈ X, Four.adj E a r
+'Four.Side.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.H_two.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {r : α} (h : Four.Side E S r X)
+  (c : Four.Conn E S) : 2 ≤ Four.H E (insert r X) r
+'Four.Side.H_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.component_side.{u_1} {α : Type u_1} [DecidableEq α] {S : Finset α} {x r : α} (hr : r ∈ S) (hx : x ∈ S.erase r)
+  (E : Four.Edges α) : Four.Side E S r (Four.comp E (S.erase r) x)
+'Four.component_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Cut.other.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x r : α} (h : Four.Cut E S r)
+  (hx : x ∈ S) (n : x ≠ r) : ∃ X, Four.Side E S r X ∧ x ∉ X
+'Four.Cut.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Side.independent.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X Y : Finset α} {x y : α}
+  (a : Four.Side E S x X) (b : Four.Side E S y Y) (n : y ∉ X) (m : x ∉ Y) (c : Four.Conn E S) (ne : x ≠ y) :
+  Disjoint X Y
+'Four.Side.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Best.side_root.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {x r : α}
+  (h : Four.Best E S) (a : Four.Side E S r X) (xA : x ∈ S \ X) : Four.H E (S \ X) x ≤ Four.H E (S \ X) r
+'Four.Best.side_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Join.compare.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {A B : Finset α} {x r : α}
+  (j : Four.Join E A B r) (xa : x ∈ A) (ne : x ≠ r) (k : Four.H E (A ∪ B) r ≤ Four.H E (A ∪ B) x) :
+  Four.H E (A.erase x) r * Four.H E B r ≤ Four.H E (A.erase r) x
+'Four.Join.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Best.cut_unique.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x y : α}
+  (h : Four.Best E S) (a : Four.Cut E S x) (b : Four.Cut E S y) : x = y
+'Four.Best.cut_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Legal.some_cut.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Legal E S) :
+  ∃ r, Four.Cut E S r
+'Four.Legal.some_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Best.bundle.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α} (h : Four.Best E S)
+  (k : Four.Cut E S r) : Four.Bundle E r (S.erase r)
+'Four.Best.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.block.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (h : Four.Bundle E r X)
+  (c : Four.Conn E X) : Four.Block E (insert r X)
+'Four.Bundle.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.nb_trim.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (g : Four.On E (insert r X)) : Four.nb E (insert r X) r = Four.nb E X r
+'Four.nb_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.neighbor.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (h : Four.Bundle E r X) (p : X.Nonempty) : (Four.nb E X r).Nonempty
+'Four.Bundle.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.degree_min.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (h : Four.Bundle E r X) (p : 2 ≤ X.card) : 2 ≤ (Four.nb E X r).card
+'Four.Bundle.degree_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.H_neighbors.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : α} (E : Four.Edges α) (hr : r ∉ X) :
+  2 ^ (Four.nb E X r).card ≤ Four.H E (insert r X) r
+'Four.H_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.On.small_acyclic.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (p : S.card ≤ 2) : Four.cycles E = ∅
+'Four.On.small_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.four_choices.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (h : Four.Bundle E r X) (p : 0 < Four.D E) : 4 ≤ Four.H E (insert r X) r
+'Four.Bundle.four_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.take.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X Y : Finset α} {r : α}
+  (h : Four.Bundle E r (X ∪ Y)) (j : Four.Join E (insert r X) (insert r Y) r) :
+  Four.Bundle (Four.clip E (insert r X)) r X
+'Four.Bundle.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.common_root_union.{u_1} {α : Type u_1} [DecidableEq α] (r : α) (X Y : Finset α) :
+  insert r X ∪ insert r Y = insert r (X ∪ Y)
+'Four.common_root_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.common_root_meet.{u_1} {α : Type u_1} [DecidableEq α] {X Y : Finset α} (r : α) (d : Disjoint X Y) :
+  insert r X ∩ insert r Y = {r}
+'Four.common_root_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.peel.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (_h : Four.Bundle E r X)
+  (n : X.Nonempty) : ∃ A B, X = A ∪ B ∧ Disjoint A B ∧ Four.Conn E A ∧ Four.Join E (insert r A) (insert r B) r
+'Four.Bundle.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.eq_empty_edges.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {r : α} (g : Four.On E {r}) : E = ∅
+'Four.eq_empty_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Star.conn.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {w : α} (h : Four.Star E X w) :
+  Four.Conn E X
+'Four.Star.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Star.no_cycle.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {w : α}
+  (h : Four.Star E X w) (g : Four.On E S) : Four.cycles (Four.clip E X) = ∅
+'Four.Star.no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Star.nb.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S X : Finset α} {w : α} (h : Four.Star E X w)
+  (g : Four.On E S) : Four.nb E X w = X.erase w
+'Four.Star.nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.root_extension.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (h : Four.Conn E X)
+  (y : α) (hy : y ∈ X) (e : Four.adj E r y) : Four.Conn E (insert r X)
+'Four.root_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.root_degree.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {k : Four.Kind}
+  (p : Four.Atom E r X k) : (Four.nb E X r).card = if k = Four.Kind.bipartite then 3 else k.size
+'Four.Atom.root_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.conn.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {k : Four.Kind}
+  (p : Four.Atom E r X k) : Four.Conn E (insert r X)
+'Four.Atom.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.cycle_count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {k : Four.Kind}
+  (p : Four.Atom E r X k) : Four.D E = k.cy
+'Four.Atom.cycle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.avoid.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {k : Four.Kind}
+  (p : Four.Atom E r X k) : Four.N E X = k.exc
+'Four.Atom.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.bipartite_choices.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r w : α} (nr : r ∉ X)
+  (s : Four.Star E X w) (e : Four.nb E X r = X.erase w) : Four.choices E X r = X.powerset.erase {w}
+'Four.bipartite_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.through.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {k : Four.Kind}
+  (p : Four.Atom E r X k) : Four.H E (insert r X) r = k.inc
+'Four.Atom.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.small_star.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {w : α} (p : X.card ≤ 2)
+  (c : Four.Conn E X) (hw : w ∈ X) : Four.Star E X w
+'Four.small_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Star.unclip.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {w : α}
+  (s : Four.Star (Four.clip E X) X w) : Four.Star E X w
+'Four.Star.unclip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.singleton.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (h : Four.Bundle E r X) (c : Four.Conn E X) (p : X.card = 1) : Four.Atom E r X Four.Kind.leaf
+'Four.Bundle.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.pair.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (h : Four.Bundle E r X)
+  (c : Four.Conn E X) (p : X.card = 2) : Four.Atom E r X Four.Kind.triangle
+'Four.Bundle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.star_case.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r w : α}
+  (h : Four.Bundle E r X) (c : Four.Conn E X) (m : Four.D E ≤ 4) (d : (Four.nb E X r).card = 3) (t : Four.Star E X w) :
+  ∃ k, Four.Atom E r X k
+'Four.Bundle.star_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.local_bound.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {q : ℕ}
+  (h : Four.Bundle E r X) (c : Four.Conn E X) (m : Four.D E ≤ 4) (cost : 4 ≤ q ∨ Four.D E = 0) :
+  Four.score E r X q ≤ Four.cap E X q ∧ (Four.score E r X q = Four.cap E X q → ∃ k, Four.Atom E r X k)
+'Four.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.fresh.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) : r ∉ X
+'Four.Pack.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.graph.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) : Four.On E (insert r X)
+'Four.Pack.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.conn.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) : Four.Conn E (insert r X)
+'Four.Pack.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.avoid_join.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α}
+  (a : Four.On L (insert r A)) (b : Four.On R (insert r B)) (d : Disjoint A B) (na : r ∉ A) (nb' : r ∉ B) :
+  Four.N (L ∪ R) (A ∪ B) = Four.N L A + Four.N R B
+'Four.avoid_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.choices_cap.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : α} (E : Four.Edges α) (nr : r ∉ X) :
+  Four.H E (insert r X) r ≤ 2 ^ X.card
+'Four.choices_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.combine.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} {q : ℕ}
+  (a : Four.Bundle L r A) (b : Four.Bundle R r B) (d : Disjoint A B)
+  (h₁ :
+    Four.score L r A (q * Four.H R (insert r B) r) ≤ Four.cap L A (q * Four.H R (insert r B) r) ∧
+      (Four.score L r A (q * Four.H R (insert r B) r) = Four.cap L A (q * Four.H R (insert r B) r) →
+        ∃ k, Four.Atom L r A k))
+  (h₂ : Four.Within R r B (q * 2 ^ A.card)) : Four.Within (L ∪ R) r (A ∪ B) q
+'Four.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.empty_D.{u_1} {α : Type u_1} : Four.D ∅ = 0
+'Four.empty_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.singleton_H.{u_1} {α : Type u_1} [DecidableEq α] (r : α) : Four.H ∅ (insert r ∅) r = 1
+'Four.singleton_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.within_empty.{u_1} {α : Type u_1} [DecidableEq α] (r : α) (q : ℕ) : Four.Within ∅ r ∅ q
+'Four.within_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.bundle_bound.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {q : ℕ}
+  (h : Four.Bundle E r X) (m : Four.D E ≤ 4) (pos : 0 < q) (cost : 4 ≤ q ∨ Four.D E = 4) : Four.Within E r X q
+'Four.bundle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Best.upper.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Best E S) :
+  Four.N E S ≤ Four.target (S.card - 1) 4 ∧
+    (Four.N E S = Four.target (S.card - 1) 4 → ∃ r ∈ S, ∃ ks, Four.Pack r E (S.erase r) ks)
+'Four.Best.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Legal.upper.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Legal E S) :
+  Four.N E S ≤ Four.target (S.card - 1) 4
+'Four.Legal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Legal.pack.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Legal E S)
+  (n : Four.N E S = Four.target (S.card - 1) 4) : ∃ r ∈ S, ∃ ks, Four.Pack r E (S.erase r) ks
+'Four.Legal.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.at_least_two.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (h : Four.Bundle E r X) (a : 0 < Four.D E) : 2 ≤ X.card
+'Four.Bundle.at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Bundle.mass.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} (h : Four.Bundle E r X)
+  (m : Four.D E ≤ 4) : Four.D E ≤ X.card ∧ (Four.D E = 4 → 5 ≤ X.card)
+'Four.Bundle.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Legal.min_order.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Legal E S) :
+  6 ≤ S.card
+'Four.Legal.min_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.weight.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) : X.card = Four.wt ks
+'Four.Pack.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.wt_tally (ks : List Four.Kind) :
+  Four.wt ks =
+    List.count Four.Kind.leaf ks + 2 * List.count Four.Kind.triangle ks + 3 * List.count Four.Kind.diamond ks +
+      4 * List.count Four.Kind.bipartite ks
+'Four.wt_tally' depends on axioms: [propext, Quot.sound]
+Four.Pack.cycles.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) :
+  Four.D E =
+    List.count Four.Kind.triangle ks + 3 * List.count Four.Kind.diamond ks + 3 * List.count Four.Kind.bipartite ks
+'Four.Pack.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.avoid.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) :
+  Four.N E X =
+    List.count Four.Kind.leaf ks + 3 * List.count Four.Kind.triangle ks + 6 * List.count Four.Kind.diamond ks +
+      11 * List.count Four.Kind.bipartite ks
+'Four.Pack.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.through.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) :
+  Four.H E (insert r X) r =
+    2 ^ List.count Four.Kind.leaf ks * 4 ^ List.count Four.Kind.triangle ks * 8 ^ List.count Four.Kind.diamond ks *
+      15 ^ List.count Four.Kind.bipartite ks
+'Four.Pack.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.total.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) :
+  Four.N E (insert r X) =
+    2 ^ List.count Four.Kind.leaf ks * 4 ^ List.count Four.Kind.triangle ks * 8 ^ List.count Four.Kind.diamond ks *
+        15 ^ List.count Four.Kind.bipartite ks +
+      (List.count Four.Kind.leaf ks + 3 * List.count Four.Kind.triangle ks + 6 * List.count Four.Kind.diamond ks +
+        11 * List.count Four.Kind.bipartite ks)
+'Four.Pack.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.permute.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  {ks ls : List Four.Kind} (h : Four.Pack r E X ks) (p : ks.Perm ls) : Four.Pack r E X ls
+'Four.Pack.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.wt_diamonds (t : ℕ) : Four.wt (Four.diamonds t) = t + 5
+'Four.wt_diamonds' depends on axioms: [propext, Quot.sound]
+Four.wt_flowers (t : ℕ) : Four.wt (Four.flowers t) = t + 8
+'Four.wt_flowers' depends on axioms: [propext, Quot.sound]
+Four.wt_seven : Four.wt Four.seven = 6
+'Four.wt_seven' depends on axioms: [propext]
+Four.Pack.normal.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (h : Four.Pack r E X ks) (four : Four.D E = 4) (eq : Four.N E (insert r X) = Four.target X.card 4) :
+  (∃ t, Four.Pack r E X (Four.diamonds t)) ∨ Four.Pack r E X Four.seven ∨ ∃ t, Four.Pack r E X (Four.flowers t)
+'Four.Pack.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.spokes_on.{u_1} {α : Type u_1} [DecidableEq α] {S X : Finset α} {r : α} (h : r ∉ X) (a : r ∈ S) (s : X ⊆ S) :
+  Four.On (Four.spokes r X) S
+'Four.spokes_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.spoke_adj.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r y : α} : Four.adj (Four.spokes r X) r y ↔ y ∈ X
+'Four.spoke_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.spoke_hit.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r x y : α} (e : Four.adj (Four.spokes r X) x y) :
+  r = x ∨ r = y
+'Four.spoke_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.make_atom.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : α} {k : Four.Kind} (rX : r ∉ X)
+  (p : X.card = k.size) : ∃ E, Four.Atom E r X k
+'Four.make_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.build_pack.{u_1} {α : Type u_1} [DecidableEq α] {X : Finset α} {r : α} (ks : List Four.Kind) (rx : r ∉ X)
+  (p : X.card = Four.wt ks) : ∃ E, Four.Pack r E X ks
+'Four.build_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.weight_iff {n : ℕ} (p : 1 ≤ n) (k : Four.Model) : Four.wt (Four.Model.parts n k) = n - 1 ↔ Four.Model.valid n k
+'Four.weight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.valid.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {k : Four.Model}
+  (h : Four.Realizes E S k) : Four.Model.valid S.card k
+'Four.Realizes.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.realize_iff.{u_1} {α : Type u_1} [DecidableEq α] (S : Finset α) (k : Four.Model) :
+  (∃ E, Four.Realizes E S k) ↔ Four.Model.valid S.card k
+'Four.realize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.legal.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {k : Four.Model}
+  (h : Four.Realizes E S k) : Four.Legal E S
+'Four.Realizes.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.value.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {k : Four.Model}
+  (h : Four.Realizes E S k) : Four.N E S = Four.target (S.card - 1) 4
+'Four.Realizes.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Legal.equality.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (h : Four.Legal E S) :
+  Four.N E S = Four.target (S.card - 1) 4 ↔ ∃ k, Four.Realizes E S k
+'Four.Legal.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.feasible.{u_1} {α : Type u_1} [DecidableEq α] (S : Finset α) : (∃ E, Four.Legal E S) ↔ 6 ≤ S.card
+'Four.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.legal_iff.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} :
+  Four.Legal E S ↔ Four.FourCycles E S
+'Four.legal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.exact_maximum.{u_1} {α : Type u_1} [DecidableEq α] (S : Finset α) :
+  ((∃ E, Four.FourCycles E S) ↔ 6 ≤ S.card) ∧
+    (∀ (E : Four.Edges α), Four.FourCycles E S → Four.N E S ≤ 2 ^ (S.card - 1) + S.card + 3) ∧
+      (∀ (E : Four.Edges α),
+          Four.FourCycles E S ∧ Four.N E S = 2 ^ (S.card - 1) + S.card + 3 ↔ ∃ k, Four.Realizes E S k) ∧
+        ∀ (k : Four.Model), (∃ E, Four.Realizes E S k) ↔ Four.Model.valid S.card k
+'Four.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.spoke_form.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r w : α} {k : Four.Kind}
+  (a : Four.Atom E r X k) (h : Four.Star E X w) : E = Four.spokes r (Four.nb E X r) ∪ Four.spokes w (X.erase w)
+'Four.Atom.spoke_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.image_spokes.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (f : α → β) (r : α)
+  (X : Finset α) : Finset.image (Finset.image f) (Four.spokes r X) = Four.spokes (f r) (Finset.image f X)
+'Four.image_spokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.marked_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {X : Finset α} {Y : Finset β}
+  {r w : α} {v : β} (c : X.card = Y.card) (hw : w ∈ X) (hv : v ∈ Y) (rX : r ∉ X) (s : β) :
+  ∃ f, f r = s ∧ f w = v ∧ Finset.image f X = Y ∧ Finset.image f (X.erase w) = Y.erase v
+'Four.marked_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.matching.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {X : Finset α} {Y : Finset β} {r : α} {s : β} {k : Four.Kind} (a : Four.Atom E r X k)
+  (b : Four.Atom F s Y k) : ∃ f, f r = s ∧ Finset.image f X = Y ∧ Finset.image (Finset.image f) E = F
+'Four.Atom.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.image_edges_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {S : Finset α} {f g : α → β} (a : Four.On E S) (h : Set.EqOn f g ↑S) :
+  Finset.image (Finset.image f) E = Finset.image (Finset.image g) E
+'Four.image_edges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.matching.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {X : Finset α} {Y : Finset β} {r : α} {s : β} {ks : List Four.Kind} (a : Four.Pack r E X ks)
+  (b : Four.Pack s F Y ks) : ∃ f, f r = s ∧ Finset.image f X = Y ∧ Finset.image (Finset.image f) E = F
+'Four.Pack.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.same_model_iso.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {T : Finset β} {k : Four.Model} (a : Four.Realizes E S k) (b : Four.Realizes F T k)
+  (c : S.card = T.card) : Four.Isomorphic E S F T
+'Four.same_model_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.reflect_set.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] {S X Y : Finset α} {f : α → β}
+  (i : Set.InjOn f ↑S) (a : X ⊆ S) (b : Y ⊆ S) (eq : Finset.image f X = Finset.image f Y) : X = Y
+'Four.reflect_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.reflect_edge.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {x y : α} {f : α → β} (g : Four.On E S) (i : Set.InjOn f ↑S)
+  (h : Finset.image (Finset.image f) E = F) (a : x ∈ S) (b : y ∈ S) : Four.adj E x y ↔ Four.adj F (f x) (f y)
+'Four.reflect_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Isomorphic.invariants.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {T : Finset β} (h : Four.Isomorphic E S F T) (g : Four.On E S) :
+  S.card = T.card ∧ Finset.card E = Finset.card F ∧ (Four.HasHub E S ↔ Four.HasHub F T)
+'Four.Isomorphic.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Isomorphic.bijection.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {T : Finset β} (h : Four.Isomorphic E S F T) (g : Four.On E S) :
+  ∃ σ, ∀ (x y : ↥S), Four.adj E ↑x ↑y ↔ Four.adj F ↑(σ x) ↑(σ y)
+'Four.Isomorphic.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.spokes_card.{u_1} {α : Type u_1} [DecidableEq α] (r : α) (X : Finset α) : Finset.card (Four.spokes r X) = X.card
+'Four.spokes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Atom.edges.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {k : Four.Kind}
+  (a : Four.Atom E r X k) : Finset.card E = (if k = Four.Kind.bipartite then 3 else k.size) + (k.size - 1)
+'Four.Atom.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.edges.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (p : Four.Pack r E X ks) :
+  Finset.card E =
+    List.count Four.Kind.leaf ks + 3 * List.count Four.Kind.triangle ks + 5 * List.count Four.Kind.diamond ks +
+      6 * List.count Four.Kind.bipartite ks
+'Four.Pack.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.edges.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {j : Four.Model}
+  (a : Four.Realizes E S j) : Finset.card E = S.card + if j = Four.Model.cactus then 3 else 2
+'Four.Realizes.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.all_adj.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α} {ks : List Four.Kind}
+  (p : Four.Pack r E X ks) (q : Four.Kind.bipartite ∉ ks) (x : α) : x ∈ X → Four.adj E r x
+'Four.Pack.all_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pack.seven_no_hub.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {X : Finset α} {r : α}
+  (p : Four.Pack r E X Four.seven) : ¬Four.HasHub E (insert r X)
+'Four.Pack.seven_no_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.hub.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {i : Four.Model}
+  (a : Four.Realizes E S i) : Four.HasHub E S ↔ i ≠ Four.Model.exceptional
+'Four.Realizes.hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.iso_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {T : Finset β} {i j : Four.Model} (a : Four.Realizes E S i)
+  (b : Four.Realizes F T j) : Four.Isomorphic E S F T ↔ S.card = T.card ∧ i = j
+'Four.Realizes.iso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.GraphIso.relabeled.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {T : Finset β} (p : Four.GraphIso E S F T) (a : Four.On E S) (b : Four.On F T)
+  (n : T.Nonempty) : Four.Isomorphic E S F T
+'Four.GraphIso.relabeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Realizes.classify.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] {E : Four.Edges α}
+  {F : Four.Edges β} {S : Finset α} {T : Finset β} {i j : Four.Model} (p : Four.Realizes E S i)
+  (q : Four.Realizes F T j) : Four.GraphIso E S F T ↔ S.card = T.card ∧ i = j
+'Four.Realizes.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_labels {i : Four.Model} {n : ℕ} : i ∈ Four.labels n ↔ Four.Model.valid n i
+'Four.mem_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.label_count (n : ℕ) : (Four.labels n).card = if n < 6 then 0 else if n = 7 ∨ 9 ≤ n then 2 else 1
+'Four.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.winner_iff.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} :
+  Four.FourCycles E S ∧ Four.N E S = 2 ^ (S.card - 1) + S.card + 3 ↔ ∃! i, Four.Realizes E S i
+'Four.winner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.attained.{u_1} {α : Type u_1} [DecidableEq α] (S : Finset α) :
+  (∃ E, Four.FourCycles E S ∧ Four.N E S = 2 ^ (S.card - 1) + S.card + 3) ↔ 6 ≤ S.card
+'Four.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.complete (n : ℕ) :
+  have V := Finset.univ;
+  ((∃ E, Four.FourCycles E V) ↔ 6 ≤ n) ∧
+    (∀ (E : Four.Edges (Fin n)), Four.FourCycles E V → Four.N E V ≤ 2 ^ (n - 1) + n + 3) ∧
+      ((∃ E, Four.FourCycles E V ∧ Four.N E V = 2 ^ (n - 1) + n + 3) ↔ 6 ≤ n) ∧
+        (∀ (E : Four.Edges (Fin n)),
+            Four.FourCycles E V ∧ Four.N E V = 2 ^ (n - 1) + n + 3 ↔ ∃! k, Four.Realizes E V k) ∧
+          (∀ (k : Four.Model), (∃ E, Four.Realizes E V k) ↔ k ∈ Four.labels n) ∧
+            (∀ (E F : Four.Edges (Fin n)) (i j : Four.Model),
+                Four.Realizes E V i → Four.Realizes F V j → (Four.GraphIso E V F V ↔ i = j)) ∧
+              (Four.labels n).card = if n < 6 then 0 else if n = 7 ∨ 9 ≤ n then 2 else 1
+'Four.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.degree_sum.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) :
+  ∑ x ∈ S, (Four.nb E S x).card = 2 * Finset.card E
+'Four.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.acyclic_sub.{u_1} {α : Type u_1} {E F : Four.Edges α} (a : Four.cycles E = ∅) (s : F ⊆ E) : Four.cycles F = ∅
+'Four.acyclic_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.flat_bound.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) {f : α → Prop}
+  (h : Four.Flat E S f) : Finset.card E ≤ (Four.clip E (Finset.filter f S)).card + (Four.clip E ({z ∈ S | ¬f z})).card
+'Four.flat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.forest_size.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (a : Four.cycles E = ∅) (n : S.Nonempty) : Finset.card E + 1 ≤ S.card
+'Four.forest_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.forest_conn.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (a : Four.cycles E = ∅) (e : Finset.card E + 1 = S.card) : Four.Conn E S
+'Four.forest_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.erase_size.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) (r : α) :
+  (Four.clip E (S.erase r)).card + (Four.nb E S r).card = Finset.card E
+'Four.erase_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.min_degree.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r : α}
+  (b : Four.Block E S) (g : Four.On E S) (p : 3 ≤ S.card) (hr : r ∈ S) : 2 ≤ (Four.nb E S r).card
+'Four.Block.min_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.no_branch.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (b : Four.Block E S)
+  (g : Four.On E S) (u : ∀ i ∈ S, (Four.nb E S i).card ≤ 2) : Four.D E ≤ 1
+'Four.Block.no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.ends.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (b : Four.Block E S)
+  (g : Four.On E S) (d : Four.D E = 3) : ∃ r s, Four.Ends E S r s
+'Four.Block.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.left_degree.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) : (Four.nb E S r).card = 3
+'Four.Ends.left_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.right_degree.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) : (Four.nb E S s).card = 3
+'Four.Ends.right_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.must_pass.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {S : Finset α} {r : α}
+  (b : Four.Block E S) (g : Four.On E S) (m : Four.D E ≤ 4) (hr : r ∈ S) (d : (Four.nb E S r).card = 3)
+  (c : C ∈ Four.cycles E) : (Four.nb C S r).card = 2
+'Four.Block.must_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.row_inj.{u_1} {α : Type u_1} [DecidableEq α] {E C F : Four.Edges α} {S : Finset α} {r : α}
+  (b : Four.Block E S) (g : Four.On E S) (m : Four.D E ≤ 4) (hr : r ∈ S) (d : (Four.nb E S r).card = 3)
+  (h : C ∈ Four.cycles E) (j : F ∈ Four.cycles E) (eq : Four.nb C S r = Four.nb F S r) : C = F
+'Four.Block.row_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.nb_compl.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} (a : C ⊆ E) (S : Finset α) (x : α) :
+  (Four.nb (E \ C) S x).card = (Four.nb E S x).card - (Four.nb C S x).card
+'Four.nb_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.degree_on_support.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x : α} (g : Four.On E S)
+  (hx : x ∈ Four.verts E) : 0 < (Four.nb E S x).card
+'Four.degree_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.in_support.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {x : α}
+  (p : 0 < (Four.nb E S x).card) : x ∈ Four.verts E
+'Four.in_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.path_size.{u_1} {α : Type u_1} [DecidableEq α] {P : Four.Edges α} {S : Finset α} {r s : α} (g : Four.On P S)
+  (n : r ≠ s) (hr : r ∈ S) (hs : s ∈ S) (deg : ∀ x ∈ S, (Four.nb P S x).card = if x ∈ {r, s} then 1 else 2) :
+  Finset.card P + 1 = S.card
+'Four.path_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.no_avoiding.{u_1} {α : Type u_1} [DecidableEq α] {E P : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) (p : P ⊆ E) (a : (Four.nb P S r).card ≤ 1) : Four.cycles P = ∅
+'Four.Ends.no_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.path.{u_1} {α : Type u_1} [DecidableEq α] {E P : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) (p : P ⊆ E) (a : (Four.nb P S r).card = 1) (b : (Four.nb P S s).card = 1)
+  (i : ∀ x ∈ Four.verts P, x ∉ {r, s} → (Four.nb P S x).card = 2) : Four.Arm P r s
+'Four.Ends.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.arm.{u_1} {α : Type u_1} [DecidableEq α] {E C : Four.Edges α} {S : Finset α} {r s : α} (h : Four.Ends E S r s)
+  (c : C ∈ Four.cycles E) : Four.Arm (E \ C) r s
+'Four.Ends.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.edge_cycle.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) {e : Finset α} (u : e ∈ E) : ∃ A ∈ Four.cycles E, e ∈ A
+'Four.Ends.edge_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.common.{u_1} {α : Type u_1} [DecidableEq α] {E A B : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) (a : A ∈ Four.cycles E) (b : B ∈ Four.cycles E) : ∃ e ∈ A, e ∈ B
+'Four.Ends.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.third_sub.{u_1} {α : Type u_1} [DecidableEq α] {E A B C : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) (a : A ∈ Four.cycles E) (b : B ∈ Four.cycles E) (n : A ≠ B)
+  (enum : ∀ W ∈ Four.cycles E, W = A ∨ W = B ∨ W = C) : C ⊆ symmDiff A B
+'Four.Ends.third_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.partition.{u_1} {α : Type u_1} [DecidableEq α] {E A B C : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) (ab : A ≠ B) (ac : A ≠ C) (bc : B ≠ C) (eq : Four.cycles E = {A, B, C}) :
+  E \ A ∪ E \ B ∪ E \ C = E ∧ Disjoint (E \ A) (E \ B) ∧ Disjoint (E \ A) (E \ C) ∧ Disjoint (E \ B) (E \ C)
+'Four.Ends.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.meet.{u_1} {α : Type u_1} [DecidableEq α] {E P Q : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) (a : Four.Arm P r s) (b : Four.Arm Q r s) (u : P ⊆ E) (v : Q ⊆ E) (d : Disjoint P Q) :
+  Four.verts P ∩ Four.verts Q = {r, s}
+'Four.Ends.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Arm.positive.{u_1} {α : Type u_1} [DecidableEq α] {P : Four.Edges α} {r s : α} (a : Four.Arm P r s) :
+  0 < Finset.card P
+'Four.Arm.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Arm.length.{u_1} {α : Type u_1} [DecidableEq α] {P : Four.Edges α} {S : Finset α} {r s : α} (a : Four.Arm P r s)
+  (g : Four.On P S) : Finset.card P + 1 = (Four.verts P).card
+'Four.Arm.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Arm.one.{u_1} {α : Type u_1} [DecidableEq α] {P : Four.Edges α} {S : Finset α} {r s : α} (a : Four.Arm P r s)
+  (g : Four.On P S) (p : Finset.card P = 1) : Four.adj P r s
+'Four.Arm.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Arm.at_most_one.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Four.Edges α} {S : Finset α} {r s : α}
+  (a : Four.Arm P r s) (b : Four.Arm Q r s) (g : Four.On P S) (j : Four.On Q S) (d : Disjoint P Q) :
+  ¬(Finset.card P = 1 ∧ Finset.card Q = 1)
+'Four.Arm.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.verts_union.{u_1} {α : Type u_1} [DecidableEq α] (P Q : Four.Edges α) :
+  Four.verts (P ∪ Q) = Four.verts P ∪ Four.verts Q
+'Four.verts_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.ThreeArms.parameters.{u_1} {α : Type u_1} [DecidableEq α] {E P Q R : Four.Edges α} {S : Finset α} {r s : α}
+  (a : Four.ThreeArms E S r s P Q R) :
+  0 < Finset.card P ∧
+    0 < Finset.card Q ∧
+      0 < Finset.card R ∧
+        ¬(Finset.card P = 1 ∧ Finset.card Q = 1) ∧
+          ¬(Finset.card P = 1 ∧ Finset.card R = 1) ∧
+            ¬(Finset.card Q = 1 ∧ Finset.card R = 1) ∧ S.card + 1 = Finset.card P + Finset.card Q + Finset.card R
+'Four.ThreeArms.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Ends.theta.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {r s : α}
+  (h : Four.Ends E S r s) : Four.Theta E S
+'Four.Ends.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.theta.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (b : Four.Block E S)
+  (g : Four.On E S) (h : Four.D E = 3) : Four.Theta E S
+'Four.Block.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.edge_count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (c : Four.Conn E S) :
+  S.card ≤ Finset.card E + 1
+'Four.Conn.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Conn.minimal.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (c : Four.Conn E S)
+  (g : Four.On E S) (u : Finset.card E + 1 = S.card) : Four.cycles E = ∅
+'Four.Conn.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Arm.trim.{u_1} {α : Type u_1} [DecidableEq α] {P : Four.Edges α} {r s : α} (a : Four.Arm P r s) :
+  Four.Conn P ((Four.verts P).erase r)
+'Four.Arm.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.union_degree.{u_1} {α : Type u_1} [DecidableEq α] {P Q : Four.Edges α} (d : Disjoint P Q) (x : α) (S : Finset α) :
+  (Four.nb (P ∪ Q) S x).card = (Four.nb P S x).card + (Four.nb Q S x).card
+'Four.union_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.ThreeArms.count.{u_1} {α : Type u_1} [DecidableEq α] {E P Q R : Four.Edges α} {S : Finset α} {r s : α}
+  (a : Four.ThreeArms E S r s P Q R) : Four.On E S ∧ Four.Conn E S ∧ Four.D E = 3
+'Four.ThreeArms.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.IsSimpleCycle.count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α}
+  (a : Four.IsSimpleCycle E) (g : Four.On E S) : Four.D E = 1
+'Four.IsSimpleCycle.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pieces.count.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} {i j : ℕ}
+  (p : Four.Pieces E S i j) : Four.On E S ∧ Four.Conn E S ∧ Four.D E = i + 3 * j
+'Four.Pieces.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Pieces.join_counts.{u_1} {α : Type u_1} [DecidableEq α] {L R : Four.Edges α} {A B : Finset α} {r : α} {i j k l : ℕ}
+  (a : Four.Pieces L A i j) (b : Four.Pieces R B k l) (v : A ∩ B = {r}) :
+  Four.H (L ∪ R) (A ∪ B) r = Four.H L A r * Four.H R B r ∧
+    Four.N (L ∪ R) ((A ∪ B).erase r) = Four.N L (A.erase r) + Four.N R (B.erase r) ∧
+      Four.N (L ∪ R) (A ∪ B) = Four.H L A r * Four.H R B r + (Four.N L (A.erase r) + Four.N R (B.erase r))
+'Four.Pieces.join_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.Block.pieces.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (b : Four.Block E S)
+  (g : Four.On E S) (n : 2 ≤ S.card) (m : Four.D E ≤ 4) : ∃ i j, Four.Pieces E S i j
+'Four.Block.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.decompose.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S)
+  (c : Four.Conn E S) (n : 2 ≤ S.card) (m : Four.D E ≤ 4) : ∃ i j, Four.Pieces E S i j
+'Four.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.full_decomposition.{u_1} {α : Type u_1} [DecidableEq α] {E : Four.Edges α} {S : Finset α} :
+  Four.FourCycles E S ↔ Four.Pieces E S 4 0 ∨ Four.Pieces E S 1 1
+'Four.full_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.maximum.{u_1} {α : Type u_1} [DecidableEq α] (S : Finset α) (n : 6 ≤ S.card) :
+  IsGreatest
+    {k |
+      ∃ E,
+        Four.On E S ∧
+          Four.Conn E S ∧
+            (Finset.filter Four.IsSimpleCycle (Finset.powerset E)).card = 4 ∧
+              (Finset.filter (Four.Conn E) S.powerset).card = k}
+    (2 ^ (S.card - 1) + S.card + 3)
+'Four.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.problem42 (n : ℕ) :
+  have V := Finset.univ;
+  have good := fun E => Four.On E V ∧ Four.Conn E V ∧ (Finset.filter Four.IsSimpleCycle (Finset.powerset E)).card = 4;
+  have number := fun E => (Finset.filter (Four.Conn E) V.powerset).card;
+  ((∃ E, good E) ↔ 6 ≤ n) ∧
+    (∀ (E : Four.Edges (Fin n)), good E ↔ Four.Pieces E V 4 0 ∨ Four.Pieces E V 1 1) ∧
+      (∀ (E : Four.Edges (Fin n)), good E → number E ≤ 2 ^ (n - 1) + n + 3) ∧
+        ((∃ E, good E ∧ number E = 2 ^ (n - 1) + n + 3) ↔ 6 ≤ n) ∧
+          (∀ (E : Four.Edges (Fin n)), good E ∧ number E = 2 ^ (n - 1) + n + 3 ↔ ∃! k, Four.Realizes E V k) ∧
+            (∀ (k : Four.Model),
+                (∃ E, Four.Realizes E V k) ↔
+                  match k with
+                  | Four.Model.diamond => 6 ≤ n
+                  | Four.Model.exceptional => n = 7
+                  | Four.Model.cactus => 9 ≤ n) ∧
+              (∀ (E F : Four.Edges (Fin n)) (i j : Four.Model),
+                  Four.Realizes E V i →
+                    Four.Realizes F V j → ((∃ σ, ∀ (x y : ↥V), Four.adj E ↑x ↑y ↔ Four.adj F ↑(σ x) ↑(σ y)) ↔ i = j)) ∧
+                (Four.labels n).card = if n < 6 then 0 else if n = 7 ∨ 9 ≤ n then 2 else 1
+'Four.problem42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.mem_code.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {G : SimpleGraph α} {e : Finset α} :
+  e ∈ Four.code G ↔ ∃ x y, G.Adj x y ∧ e = {x, y}
+'Four.mem_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.code_on.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) : Four.On (Four.code G) Finset.univ
+'Four.code_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.adj_code.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {G : SimpleGraph α} {x y : α} :
+  Four.adj (Four.code G) x y ↔ G.Adj x y
+'Four.adj_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.decode.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {E : Four.Edges α} {S : Finset α} (g : Four.On E S) :
+  Four.code (Four.graphOf E) = E
+'Four.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.encode.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) : Four.graphOf (Four.code G) = G
+'Four.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.connected_induce.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) (S : Finset α) :
+  Four.Conn (Four.code G) S ↔ (SimpleGraph.induce (↑S) G).Connected
+'Four.connected_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.number_induced.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) :
+  Four.N (Four.code G) Finset.univ = {S ∈ Finset.univ.powerset | (SimpleGraph.induce (↑S) G).Connected}.card
+'Four.number_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.support_neigh.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) (x : α) :
+  x ∈ Four.verts (Four.code G) ↔ (G.neighborSet x).Nonempty
+'Four.support_neigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.support_degree.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) (x : α) :
+  (Four.nb (Four.code G) (Four.verts (Four.code G)) x).card = (G.neighborSet x).ncard
+'Four.support_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.cycle_is_simple.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {G : SimpleGraph α} {x : α} {p : G.Walk x x}
+  (h : p.IsCycle) : Four.IsSimpleCycle (Four.code p.toSubgraph.spanningCoe)
+'Four.cycle_is_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.cycle_walk.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {G : SimpleGraph α}
+  (a : Four.IsSimpleCycle (Four.code G)) : ∃ x p, p.IsCycle ∧ p.toSubgraph.spanningCoe = G
+'Four.cycle_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.trace_iff.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] {G : SimpleGraph α} {E : Four.Edges α} :
+  Four.Traces G E ↔ E ⊆ Four.code G ∧ Four.IsSimpleCycle E
+'Four.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.tours_eq.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) :
+  Four.tours G = Finset.filter Four.IsSimpleCycle (Finset.powerset (Four.code G))
+'Four.tours_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.admissible.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) :
+  G.Connected ∧ (Four.tours G).card = 4 ↔ Four.FourCycles (Four.code G) Finset.univ
+'Four.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.unwrap.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (G : SimpleGraph α) :
+  (Four.connectedSets G).card = Four.N (Four.code G) Finset.univ
+'Four.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.original (n : ℕ) :
+  have V := Finset.univ;
+  have good := fun G => G.Connected ∧ (Four.tours G).card = 4;
+  ((∃ G, good G) ↔ 6 ≤ n) ∧
+    (∀ (G : SimpleGraph (Fin n)), good G ↔ Four.Pieces (Four.code G) V 4 0 ∨ Four.Pieces (Four.code G) V 1 1) ∧
+      (∀ (G : SimpleGraph (Fin n)), good G → (Four.connectedSets G).card ≤ 2 ^ (n - 1) + n + 3) ∧
+        ((∃ G, good G ∧ (Four.connectedSets G).card = 2 ^ (n - 1) + n + 3) ↔ 6 ≤ n) ∧
+          (∀ (G : SimpleGraph (Fin n)),
+              good G ∧ (Four.connectedSets G).card = 2 ^ (n - 1) + n + 3 ↔ ∃! k, Four.Realizes (Four.code G) V k) ∧
+            ∀ (k : Four.Model), (∃ G, Four.Realizes (Four.code G) V k) ↔ k ∈ Four.labels n
+'Four.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.path_agree.{u_1} {α : Type u_1} {G : SimpleGraph α} {x y : α} {p q : G.Walk x y} (a : p.IsPath) (b : q.IsPath)
+  (h : ∀ e ∈ p.edges, e ∈ q.edges) : p = q
+'Four.path_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.same_start.{u_1} {α : Type u_1} {G : SimpleGraph α} {x : α} {p q : G.Walk x x} (a : p.IsCycle) (b : q.IsCycle)
+  (i : p.snd = q.snd) (h : ∀ e ∈ p.edges, e ∈ q.edges) : p = q
+'Four.same_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.same_or_reverse.{u_1} {α : Type u_1} {G : SimpleGraph α} {x : α} {p q : G.Walk x x} (a : p.IsCycle) (b : q.IsCycle)
+  (h : ∀ e ∈ p.edges, e ∈ q.edges) : p = q ∨ p = q.reverse
+'Four.same_or_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.same_trace_iff.{u_1} {α : Type u_1} {G : SimpleGraph α} {x y : α} [DecidableEq α] [Fintype α] {p : G.Walk x x}
+  {q : G.Walk y y} (a : p.IsCycle) (b : q.IsCycle) :
+  Four.code p.toSubgraph.spanningCoe = Four.code q.toSubgraph.spanningCoe ↔
+    ∃ (h : x ∈ q.support), p = q.rotate x h ∨ p = (q.rotate x h).reverse
+'Four.same_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.ordinary_iso.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
+  {G : SimpleGraph α} {H : SimpleGraph β} :
+  Four.GraphIso (Four.code G) Finset.univ (Four.code H) Finset.univ ↔ Nonempty (G ≃g H)
+'Four.ordinary_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.winner_iso.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
+  {G : SimpleGraph α} {H : SimpleGraph β} {i j : Four.Model} (a : Four.Realizes (Four.code G) Finset.univ i)
+  (b : Four.Realizes (Four.code H) Finset.univ j) : Nonempty (G ≃g H) ↔ Fintype.card α = Fintype.card β ∧ i = j
+'Four.winner_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.solution (n : ℕ) :
+  have V := Finset.univ;
+  have good := fun G => G.Connected ∧ (Four.tours G).card = 4;
+  ((∃ G, good G) ↔ 6 ≤ n) ∧
+    (∀ (G : SimpleGraph (Fin n)), good G ↔ Four.Pieces (Four.code G) V 4 0 ∨ Four.Pieces (Four.code G) V 1 1) ∧
+      (∀ (G : SimpleGraph (Fin n)), good G → (Four.connectedSets G).card ≤ 2 ^ (n - 1) + n + 3) ∧
+        ((∃ G, good G ∧ (Four.connectedSets G).card = 2 ^ (n - 1) + n + 3) ↔ 6 ≤ n) ∧
+          (∀ (G : SimpleGraph (Fin n)),
+              good G ∧ (Four.connectedSets G).card = 2 ^ (n - 1) + n + 3 ↔ ∃! k, Four.Realizes (Four.code G) V k) ∧
+            (∀ (k : Four.Model), (∃ G, Four.Realizes (Four.code G) V k) ↔ k ∈ Four.labels n) ∧
+              (∀ (k : Four.Model),
+                  k ∈ Four.labels n ↔
+                    match k with
+                    | Four.Model.diamond => 6 ≤ n
+                    | Four.Model.exceptional => n = 7
+                    | Four.Model.cactus => 9 ≤ n) ∧
+                (∀ (G H : SimpleGraph (Fin n)) (i j : Four.Model),
+                    Four.Realizes (Four.code G) V i → Four.Realizes (Four.code H) V j → (Nonempty (G ≃g H) ↔ i = j)) ∧
+                  (Four.labels n).card = if n < 6 then 0 else if n = 7 ∨ 9 ≤ n then 2 else 1
+'Four.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

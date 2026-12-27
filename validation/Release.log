@@ -1,0 +1,2 @@
+Article.verified : Claim
+'Article.verified' depends on axioms: [propext, Classical.choice, Quot.sound]

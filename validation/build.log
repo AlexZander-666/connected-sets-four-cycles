@@ -1,0 +1,148 @@
+2026-12-27T09:44:38.074924908Z
+first matches
+census matches
+2026-12-27T09:44:41.210423460Z
+aarch64 Python 3.12.3 git version 2.43.0
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+One thread. Reusing compiled dependencies at $SPARK_LEAN_PACKAGES
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb tracked checkout clean
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 tracked checkout clean
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 tracked checkout clean
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 tracked checkout clean
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e tracked checkout clean
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 tracked checkout clean
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d tracked checkout clean
+Cli locked source only, no cached library on the search path
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f tracked checkout clean
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 tracked checkout clean
+39 local modules, all reachable via FourCycles42
+39 modules, 348 theorems checked in order. No axiom outside propext, Classical.choice, Quot.sound.
+normal accept
+linebreak accept
+wrong reject
+unexpected reject
+truncated reject
+missing reject
+missing type reject
+duplicated reject
+wrong order reject
+orphan reject
+normal again accept
+lost prime reject
+build.log 39 verified outputs
+replay.log 39 verified outputs
+Base42.lean: OK
+Bound42.lean: OK
+Graph42.lean: OK
+Count42.lean: OK
+Join42.lean: OK
+Parity42.lean: OK
+Pair42.lean: OK
+Cycle42.lean: OK
+Block42.lean: OK
+Partition42.lean: OK
+Tree42.lean: OK
+Rename42.lean: OK
+Glue42.lean: OK
+Cuts42.lean: OK
+Bundle42.lean: OK
+Atom42.lean: OK
+Local42.lean: OK
+Pack42.lean: OK
+Size42.lean: OK
+Tally42.lean: OK
+Build42.lean: OK
+Sharp42.lean: OK
+Iso42.lean: OK
+Invariant42.lean: OK
+Classes42.lean: OK
+Result42.lean: OK
+Forest42.lean: OK
+Branch42.lean: OK
+Arm42.lean: OK
+Arms42.lean: OK
+Theta42.lean: OK
+PathCount42.lean: OK
+Decompose42.lean: OK
+Main42.lean: OK
+Interface42.lean: OK
+Walk42.lean: OK
+Original42.lean: OK
+Rotate42.lean: OK
+FourCycles42.lean: OK
+Audit.lean: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+full.modules: OK
+compile.sh: OK
+stagecheck.sh: OK
+env.sh: OK
+audit.py: OK
+audit_tests.py: OK
+verify_deps.py: OK
+2026-12-27T09:46:49.419904697Z
+Fresh OK
+Contract 0 4e8272cec46bedd8efd12369b5f60d20ea85ccf63e09e421454d269a78a424b5
+Kernel 0 51db5054059404a09c4e4f98c4e5c497b6ae8619152233062bcffbe0be29230d
+Plain 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+DropSingles 1 5d3c4a7352731bc4d7b41d85b28bf4eaa81c5eecd14e2fdb4f0d94e892048160
+LongCycles 1 63c3904e5fe3ea70d25808c4cfd096e93a80867270607ba8f580c35833aa1bc5
+ThreeCycles 1 691a594b7153011061bed8eaf05df06e46375c44c46627a4ab46caf53079d159
+FirstOrder 1 9f19a77706d7537a6747aae03753254c1e39c3fa0331b53c097ef74fd55eb553
+WrongSplit 1 858ae9dfd6eaeda0297a0884256b22cc959364bb2e86c617bc4eb33245ae2401
+Bound 1 79f6c592de8e3cdc49e143d3f8141a1bc68ee0d58b47cc66cd32525e0a9ebb6d
+Equality 1 a073c73e98e54caa7d2e7dc49daa2a929971aad2ecb62938d893242410990224
+Exceptional 1 63255524591f43de08d2d901ee0c0bc80158f19370576c0489dc3327b1b0ac1c
+Cactus 1 a89f2c428c877273d1206cd3870a290fc9cebbe5aa89cd827ba9652e787c3bc2
+Iso 1 986e3f022d97837a73297f78b84e263e551bc717d8b563bdb3e64fdcb24b6de7
+LabelCount 1 bca3640513486dedb99d8d778017579325a0dd2f97381533eeccb7da94ab6752
+Again 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+CONTROL_OK 5 readbacks, kernel replay, 2 unchanged accepted, 11 single edits rejected
+replaying Audit
+replaying Release
+Article.verified : Claim
+'Article.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-27T09:47:11.983959234Z
+
+Base42 user=0.43 sys=0.32 wall=0.76 maxrss_kib=1729396 status=0
+Bound42 user=1.02 sys=0.32 wall=1.34 maxrss_kib=1780164 status=0
+Graph42 user=0.86 sys=0.45 wall=1.32 maxrss_kib=1767284 status=0
+Count42 user=0.71 sys=0.52 wall=1.25 maxrss_kib=1747392 status=0
+Join42 user=0.77 sys=0.45 wall=1.23 maxrss_kib=1756360 status=0
+Parity42 user=1.82 sys=0.33 wall=2.15 maxrss_kib=1767604 status=0
+Pair42 user=0.76 sys=0.32 wall=1.09 maxrss_kib=1759640 status=0
+Cycle42 user=0.75 sys=0.31 wall=1.07 maxrss_kib=1756996 status=0
+Block42 user=0.94 sys=0.52 wall=1.47 maxrss_kib=1759156 status=0
+Partition42 user=0.66 sys=0.32 wall=0.99 maxrss_kib=1755172 status=0
+Tree42 user=0.89 sys=0.36 wall=1.25 maxrss_kib=1770016 status=0
+Rename42 user=0.66 sys=0.30 wall=0.97 maxrss_kib=1753808 status=0
+Glue42 user=0.97 sys=0.36 wall=1.34 maxrss_kib=1774636 status=0
+Cuts42 user=2.23 sys=0.37 wall=2.61 maxrss_kib=1771360 status=0
+Bundle42 user=0.75 sys=0.34 wall=1.10 maxrss_kib=1767148 status=0
+Atom42 user=0.68 sys=0.33 wall=1.02 maxrss_kib=1769308 status=0
+Local42 user=0.66 sys=0.32 wall=0.99 maxrss_kib=1758968 status=0
+Pack42 user=0.79 sys=0.38 wall=1.17 maxrss_kib=1768752 status=0
+Size42 user=0.57 sys=0.31 wall=0.89 maxrss_kib=1759884 status=0
+Tally42 user=1.30 sys=0.36 wall=1.66 maxrss_kib=1781796 status=0
+Build42 user=0.58 sys=0.36 wall=0.96 maxrss_kib=1756996 status=0
+Sharp42 user=1.05 sys=0.34 wall=1.40 maxrss_kib=1777408 status=0
+Iso42 user=0.64 sys=0.35 wall=0.99 maxrss_kib=1757616 status=0
+Invariant42 user=0.88 sys=0.33 wall=1.23 maxrss_kib=1760036 status=0
+Classes42 user=0.59 sys=0.42 wall=1.01 maxrss_kib=1755932 status=0
+Result42 user=0.69 sys=0.35 wall=1.05 maxrss_kib=1761088 status=0
+Forest42 user=0.56 sys=0.33 wall=0.90 maxrss_kib=1758680 status=0
+Branch42 user=0.86 sys=0.36 wall=1.23 maxrss_kib=1770040 status=0
+Arm42 user=0.67 sys=0.32 wall=1.00 maxrss_kib=1768492 status=0
+Arms42 user=1.52 sys=0.38 wall=1.91 maxrss_kib=1763980 status=0
+Theta42 user=0.68 sys=0.32 wall=1.02 maxrss_kib=1764660 status=0
+PathCount42 user=0.64 sys=0.31 wall=0.96 maxrss_kib=1759308 status=0
+Decompose42 user=0.73 sys=0.35 wall=1.08 maxrss_kib=1769440 status=0
+Main42 user=0.53 sys=0.31 wall=0.85 maxrss_kib=1753700 status=0
+Interface42 user=0.68 sys=0.44 wall=1.13 maxrss_kib=1968836 status=0
+Walk42 user=0.57 sys=0.36 wall=0.94 maxrss_kib=1969436 status=0
+Original42 user=0.59 sys=0.48 wall=1.07 maxrss_kib=1965312 status=0
+Rotate42 user=0.59 sys=0.35 wall=0.95 maxrss_kib=1967188 status=0
+FourCycles42 user=0.58 sys=0.33 wall=0.91 maxrss_kib=1966148 status=0

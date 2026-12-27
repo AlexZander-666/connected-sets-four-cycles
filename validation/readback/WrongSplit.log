@@ -1,0 +1,42 @@
+WrongSplit.lean:26:2: error: Type mismatch
+  Readback.stated n
+has type
+  have V := univ;
+  have num := fun G => #({S ∈ V.powerset | (induce (↑S) G).Connected});
+  have ok := fun G => G.Connected ∧ #{R | ∃ a w, w.IsCycle ∧ 3 ≤ w.length ∧ code w.toSubgraph.spanningCoe = R} = 4;
+  ((∃ G, ok G) ↔ 6 ≤ n) ∧
+    (∀ (G : SimpleGraph (Fin n)), ok G ↔ Pieces (code G) V 4 0 ∨ Pieces (code G) V 1 1) ∧
+      (∀ (G : SimpleGraph (Fin n)), ok G → num G ≤ 2 ^ (n - 1) + n + 3) ∧
+        ((∃ G, ok G ∧ num G = 2 ^ (n - 1) + n + 3) ↔ 6 ≤ n) ∧
+          (∀ (G : SimpleGraph (Fin n)),
+              ok G ∧ num G = 2 ^ (n - 1) + n + 3 ↔ ∃! k, ∃ r ∈ V, Pack r (code G) (V.erase r) (Model.parts (#V) k)) ∧
+            (∀ (k : Model), (∃ G, Realizes (code G) V k) ↔ k ∈ labels n) ∧
+              (∀ (k : Model),
+                  k ∈ labels n ↔
+                    match k with
+                    | Model.diamond => 6 ≤ n
+                    | Model.exceptional => n = 7
+                    | Model.cactus => 9 ≤ n) ∧
+                (∀ (G H : SimpleGraph (Fin n)) (i j : Model),
+                    Realizes (code G) V i → Realizes (code H) V j → (Nonempty (G ≃g H) ↔ i = j)) ∧
+                  #(labels n) = if n < 6 then 0 else if n = 7 ∨ 9 ≤ n then 2 else 1
+but is expected to have type
+  let V := univ;
+  let num := fun G => #({S ∈ V.powerset | (induce (↑S) G).Connected});
+  let ok := fun G => G.Connected ∧ #{R | ∃ a w, w.IsCycle ∧ 3 ≤ w.length ∧ code w.toSubgraph.spanningCoe = R} = 4;
+  ((∃ G, ok G) ↔ 6 ≤ n) ∧
+    (∀ (G : SimpleGraph (Fin n)), ok G ↔ Pieces (code G) V 4 0 ∨ Pieces (code G) V 2 1) ∧
+      (∀ (G : SimpleGraph (Fin n)), ok G → num G ≤ 2 ^ (n - 1) + n + 3) ∧
+        ((∃ G, ok G ∧ num G = 2 ^ (n - 1) + n + 3) ↔ 6 ≤ n) ∧
+          (∀ (G : SimpleGraph (Fin n)),
+              ok G ∧ num G = 2 ^ (n - 1) + n + 3 ↔ ∃! k, ∃ r ∈ V, Pack r (code G) (V.erase r) (Model.parts (#V) k)) ∧
+            (∀ (k : Model), (∃ G, Realizes (code G) V k) ↔ k ∈ labels n) ∧
+              (∀ (k : Model),
+                  k ∈ labels n ↔
+                    match k with
+                    | Model.diamond => 6 ≤ n
+                    | Model.exceptional => n = 7
+                    | Model.cactus => 9 ≤ n) ∧
+                (∀ (G H : SimpleGraph (Fin n)) (i j : Model),
+                    Realizes (code G) V i → Realizes (code H) V j → (Nonempty (G ≃g H) ↔ i = j)) ∧
+                  #(labels n) = if n < 6 then 0 else if n = 7 ∨ 9 ≤ n then 2 else 1

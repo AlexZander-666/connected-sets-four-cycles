@@ -1,0 +1,5 @@
+# Verification of source commit 9afa38ee90c459ab1d08a4b62e3fce64177a2520
+
+Use S.zip or the source/ directory at the commit above. The SHA-256 of S.zip is b4a5cea3be39181cfb88622f7d28faa86fd66f6c9ce63ce730696c9ddcb7e673. Run both commands in source/README.md once from clean sources, using the pinned dependencies. The validation tree is separate from the inputs. Compare the complete audit.log and Release.log with the corresponding fresh output in formal/logs/Fresh. Timing fields may vary.
+
+The build log concatenates the terminal output and per-module compiler timings. The dependency cache prefix is represented by $SPARK_LEAN_PACKAGES. The kernel log records the 39 proof modules followed by Audit and Release. The 348 theorem audit and the additional Article.verified interface use only standard Lean axioms. Five independent statement checks in checks/Contract.lean include expanded definitions. The 11 intentional type mismatches in readback are negative controls. No enumeration or external certificate is assumed in the proof.
