@@ -8,8 +8,9 @@ This archive S contains the Lean 4 proof and reproducibility checks. Use a fresh
 Set SPARK_LEAN_BIN to the absolute directory containing lean, lake and leanchecker, and SPARK_LEAN_PACKAGES to the absolute directory containing mathlib and the other packages. Run
 
     bash reproduce.sh
+    bash check-article.sh
 
-The script verifies SOURCE.sha256, compares two finite checks with their logs, builds the project from source, checks theorem types and axioms, replays each module and tests the statement. It does not download dependencies. Logs are in formal/logs/Fresh and checks/Readback. Use another fresh extraction to repeat. The finite tests do not prove the theorem.
+The first script verifies SOURCE.sha256, compares two finite checks with their logs, builds the project from source, checks theorem types and axioms, replays each module and tests the statement. It does not download dependencies. Logs are in formal/logs/Fresh and checks/Readback. The second script replays the audit module and Release.lean, which checks Four.solution against the expanded Article.Claim. Use another fresh extraction to repeat. The finite tests do not prove the theorem.
 
 Read Four.solution in formal/FourCycles42.lean. Four.tours identifies actual cycles by their unoriented edge sets, with Four.same_trace_iff justifying this convention. Four.connectedSets tests induced connectivity. Four.full_decomposition takes arbitrary input graphs. Four.Realizes uses disjoint non-root vertices and the edge patterns in Four.Atom, Four.Pack and Four.Model.parts. It imposes no optimality test. Four.winner_iso compares graph isomorphism classes. The ambient order can be zero. The characterization of existence excludes all orders below six.
 
