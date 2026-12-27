@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article and identify the code version used."
+title: "Maximum number of connected sets in graphs with exactly four cycles"
+version: "1.0.0"
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+license: Apache-2.0

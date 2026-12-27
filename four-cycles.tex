@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximum number of connected sets in graphs with exactly four cycles},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tht}{\Theta}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Maximum number of connected sets\\[4pt] in graphs with exactly four cycles\par}
+\medskip
+{\large Bowen Zuo and Xiaojuan Luo\par}
+\smallskip
+East China University of Science and Technology\\
+{\small \texttt{blackwhitez246@gmail.com} \quad
+\texttt{luoxj@ecust.edu.cn} (corresponding author)}
+\end{center}
+
+\begin{abstract}
+For connected simple graphs of order $n$ with exactly four simple cycles, the
+maximum number of nonempty vertex sets inducing connected subgraphs is
+$2^{n-1}+n+3$ for every feasible order $n\ge6$. We classify the maximizers.
+A diamond and a triangle sharing a vertex of degree three in the diamond,
+with all remaining vertices pendant there, always attain the maximum.
+At order seven a second graph comes from $K_{2,3}$. From order nine on,
+the second graph is the known extremal cactus. A comparison of rooted
+counts explains both the exceptional tie and its disappearance.
+\end{abstract}
+
+\section{The problem and the extremal graphs}
+All graphs are finite, simple and undirected. A cycle is a simple cycle of
+length at least three, counted up to rotation and reversal. Chords are allowed.
+Write $N(G)$ for the number of nonempty sets $X\subseteq V(G)$ such that
+$G[X]$ is connected. This includes singletons and, for connected $G$, the
+whole vertex set.
+
+Dossou-Olory, Alghafri and Gnonlonfoun \cite[Section 5.3(1)]{cacti} ask for
+the extrema at a given order and number of cycles. We treat the maximum
+for four cycles. The separate question fixing the number of edges has a
+different domain. In a cactus each edge lies in at most one cycle.
+The cactus case below is precisely \cite[Theorem 2]{cacti} with $d=4$.
+We include its short proof to compare the equality cases across both classes.
+
+\begin{theorem}\label{main}
+For integers $n\ge1$, a connected graph of order $n$ with exactly four
+cycles exists if and only if $n\ge6$. For each such order,
+\[
+                      \max_G N(G)=2^{n-1}+n+3.
+\]
+Up to isomorphism the entire list of maximizers is as follows. Identify
+the indicated roots of disjoint pieces and add no other edges. Each pendant
+edge has the common vertex as one endpoint.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph & Order & Pieces at the common vertex\\
+\midrule
+$D_n$ & $n\ge6$ & $K_4-e$ rooted at a degree-three vertex, a triangle, $n-6$ pendant edges\\
+$T_7$ & $n=7$ & $K_{2,3}$ rooted at a degree-three vertex and a triangle\\
+$F_n$ & $n\ge9$ & Four triangles and $n-9$ pendant edges\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each triangle can be rooted at any vertex. The two degree-three vertices
+of either indicated piece are interchangeable. At order seven only $D_7$
+has a universal vertex. For $n\ge9$ only $F_n$ is a cactus.
+
+\newpage
+\section{Structure and concentration}
+A block is a maximal 2-connected subgraph or a bridge with its endpoints.
+Every cycle belongs to exactly one block. Let $\tht(a,b,c)$ denote three
+internally disjoint paths between the same two distinct ends. Their lengths
+in edges are positive and at most one is one.
+
+\begin{lemma}
+In a connected graph with exactly four cycles, the non-bridge blocks are
+either four cycle blocks or one theta graph and one cycle block.
+\end{lemma}
+\begin{proof}
+We detail the ear count used in \cite[Lemma 16]{cacti}. In a 2-connected
+block start with a cycle. While an edge between included vertices is missing,
+we may add it as a one-edge ear. If vertices remain outside, any component
+on those vertices has at least two distinct neighbors in the part already
+built, since a unique neighbor would be a cut vertex of the block. Join
+two neighbors by a path internal to that component. Adding this ear
+maintains 2-connectivity, since after deleting any vertex every remaining
+part of the ear meets the connected old remainder. Finiteness gives the
+whole block.
+
+The first ear produces a theta graph with exactly three cycles, one for
+each pair of complete paths. Any further ear adds at least two cycles.
+Indeed, between its ends take a simple path in the old graph, delete one
+of its edges and find another path, possible because there are no bridges.
+Both paths form new cycles with the ear. For a one-edge ear the old
+endpoints were nonadjacent. Thus a block contributing more than three
+cycles contributes at least five. Summing over blocks proves the claim.
+\end{proof}
+
+By the block-cut tree, the order equals one plus the sum over blocks of
+their orders minus one apiece. Four cycle blocks require at least nine
+vertices. A theta graph has order $m=a+b+c-1\ge4$, so together with a
+cycle block it requires at least six. The graphs $D_n$ realize every
+order $n\ge6$.
+
+For a graph rooted at $r$, write $(h,s)$ for the counts of connected sets
+containing and avoiding $r$, respectively. Gluing two graphs at the root,
+with no other intersections or cross edges, gives
+\[
+                         (h_1h_2,\ s_1+s_2).
+\]
+Indeed a set through the root restricts to a connected set through it on
+each side, and all such pairs work. An avoiding set lies on one side.
+
+\begin{lemma}\label{move}
+Every maximizer has exactly one cut vertex. All blocks contain it.
+\end{lemma}
+\begin{proof}
+We use the reattachment argument of \cite[Lemmas 4--6 and Section 3]{cacti}.
+If $u,v$ are distinct cut vertices, take a component $X$ of $G-u$ missing
+$v$ and a component $Y$ of $G-v$ missing $u$. They are disjoint with no
+cross edge, since otherwise $X$ could reach $v$ through $Y$ without $u$.
+Removing both leaves a connected middle $M$, since each attaches at only
+one vertex. Let $A,B\ge2$ count sets through the respective roots in
+$G[X\cup\{u\}]$ and $G[Y\cup\{v\}]$. In $M$ let $U,V\ge1$ count sets
+containing just $u$, respectively just $v$, of the two vertices.
+
+Moving the second attachment to $u$, or the first to $v$, changes the contribution $AU+BV$
+to $ABU+V$ or $U+ABV$. All other terms are unchanged. Both moves preserve order, simplicity, connectivity and the cycle count by single-vertex gluing. If neither improved
+the count we would have $AU\le V$ and $BV\le U$, which contradict
+$AB>1$. There are at least two blocks, so the block-cut tree gives the claim.
+\end{proof}
+
+\newpage
+\section{A rooted comparison for the theta block}
+Consider a maximizer outside the cactus class. Its theta block has order
+$m$ and rooted counts $(h,s)$ at the common cut vertex $r$. The remaining
+pieces are a cycle block of length $\ell\ge3$ and $t\ge0$ pendant edges.
+For a rooted cycle of length $j$ the counts are
+\[
+                H_j=1+\binom{j}{2},\qquad S_j=\binom{j}{2}.
+\]
+Deleting the root leaves a path on $j-1$ vertices. Its nonempty intervals
+give the avoiding sets and, by complementation in the cycle, the proper
+connected sets containing the root. The whole cycle gives the extra one.
+Thus the remaining pieces have counts $(q,b)=(2^t H_\ell,t+S_\ell)$,
+and $N(G)=qh+s+b$. In particular $q\ge4$.
+
+Replace the theta block by a diamond $K_4-e$ rooted at a degree-three
+vertex and $m-4$ pendant edges at that root. The new piece still contributes
+three cycles. The root is universal in it, and deleting the root leaves
+a three-vertex path and $m-4$ isolated vertices. Its counts are therefore
+$(2^{m-1},m+2)$. The replacement preserves order, simplicity, connectivity
+and the number of cycles. Its gain is
+\begin{equation}\label{gain}
+ \Delta=q\delta+m+2-s,\qquad \delta=2^{m-1}-h.
+\end{equation}
+If $r$ has degree $k$ in the theta block, adjoining it to a nonempty
+subset of the other vertices nonadjacent to it leaves it isolated. Consequently
+\begin{equation}\label{loss}
+                    \delta\ge 2^{m-1-k}-1.
+\end{equation}
+
+\paragraph{Internal root.}
+Here $k=2$ regardless of the distances to the ends. Using
+$s\le2^{m-1}-1$ in \eqref{gain} and \eqref{loss} gives
+$\Delta\ge4(2^{m-3}-1)+m+2-(2^{m-1}-1)=m-1>0$.
+
+\paragraph{Root at an end.}
+Now $k=3$. Deleting $r$ leaves a tree consisting of three paths of lengths
+$a-1,b-1,c-1$ from the opposite end, allowing one zero length. A tree on
+$p\ge1$ vertices has at most $2^{p-1}+p-1$ connected sets, with equality
+exactly for a star. Indeed, the one-vertex case is immediate. For $p\ge2$
+delete a leaf. By induction at most $2^{p-2}+p-2$ sets avoid it, and at
+most $1+2^{p-2}$ contain it since every nonsingleton through it needs its
+neighbor. Equality requires every choice with the leaf and its neighbor
+to work. Adding each third vertex separately forces the neighbor to be
+universal. A star attains the bound by direct counting. Hence
+\[
+        \Delta\ge4(2^{m-4}-1)+m+2-(2^{m-2}+m-2)=0.
+\]
+Equality requires a star of maximum degree at most three, so $m\le5$.
+For $m=4$ only $(1,2,2)$ occurs, giving the diamond itself. For $m=5$,
+$(1,2,3)$ leaves a four-vertex path and the inequality is strict.
+The remaining triple $(2,2,2)$ gives $K_{2,3}$. The only disconnected
+choice through $r$ is the pair of ends alone. Thus $(h,s)=(15,11)$
+and $\Delta=q-4$. This vanishes exactly when $\ell=3$ and $t=0$, giving
+$T_7$. The factor $q$ matters. With no outside piece the same replacement
+would lose three sets.
+
+\newpage
+\section{Cycle blocks and attainment}
+Apart from $T_7$, the potential maximizers have a diamond and one cycle
+block, or four cycle blocks, together with pendant edges. As in
+\cite[Section 3]{cacti}, shorten a \emph{cycle block} of length $j\ge4$ by one
+and add a pendant edge at the common root. This operation never acts
+on a cycle inside a diamond. The outside rooted count $Q$ is at least
+eight in the first case and at least $4^3$ in the second. The gain is
+\[
+ Q(2H_{j-1}-H_j)+1+S_{j-1}-S_j
+ =Q\left(1+\frac{(j-1)(j-4)}{2}\right)-(j-2).
+\]
+For fixed $Q$ this is $Q-2>0$ at four and increases by $Q(j-2)-1>0$
+from $j$ to $j+1$. Thus every cycle block is a triangle.
+
+In $D_n$ and $F_n$ the root is universal, giving $2^{n-1}$ choices
+through it. On deletion the components of $D_n$ are a three-vertex
+path, an edge and $n-6$ isolated vertices, yielding $6+3+n-6=n+3$
+avoiding sets. For $F_n$ the corresponding sum is $4\cdot3+n-9=n+3$.
+Finally, $N(T_7)=4\cdot15+11+3=74$. All listed graphs have exactly
+four cycles. A maximizer exists at every feasible order by finiteness.
+The necessary list and these equal counts prove Theorem~\ref{main}.
+
+\paragraph{Relation to the three-cycle result.}
+There is another way to see the large-order bound. After concentration,
+shorten the single cycle block in the non-cactus case first. The same gain
+is positive since a theta block has at least the root alone and its pairs
+with two neighbors, so $Q\ge3$. Remove the edge opposite the root of the
+resulting triangle. This loses just the set of its two non-root vertices,
+leaving a non-cactus with three cycles. For $n\ge8$,
+\cite[Theorem 19(b)]{cacti} gives $2^{n-1}+n+2$ as an upper bound there,
+with equality in this class only for a diamond with all pendant edges at
+one degree-three vertex. Restoring the edge gives $D_n$. The seven-vertex
+tie agrees with \cite[Remark 20]{cacti}. At six vertices the reported
+three-cycle maximum of 42 would give only 43 after restoration, whereas
+the sharp answer is 41. Section~3 treats all orders without a small-graph
+search.
+
+\paragraph{Formal verification.}
+The accompanying Lean 4 development proves the theorem for every natural
+$n$ on Mathlib simple graphs on $\mathrm{Fin}\,n$ (\texttt{Four.solution}).
+Numbering the vertices transports induced connectivity and cycle edge sets
+bijectively. The formal proof uses degrees and forests for the block
+classification and a weighted bound for the rooted pieces. It verifies
+the result independently of the literature comparison.
+
+\small
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the
+research. AI assisted with work including writing code. Xiaojuan Luo
+oversaw the research direction.
+
+\begin{thebibliography}{1}
+\bibitem{cacti} A.~A.~V. Dossou-Olory, A. Alghafri and J. L\'eon Gnonlonfoun,
+\emph{Extremal cacti for the number of connected sets},
+\href{https://arxiv.org/abs/2612.02504v1}{arXiv:2612.02504v1} (2026).
+\end{thebibliography}
+\end{document}

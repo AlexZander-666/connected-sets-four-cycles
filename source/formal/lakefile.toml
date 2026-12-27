@@ -1,0 +1,13 @@
+name = "fourcycles"
+version = "0.1.0"
+defaultTargets = ["FourCycles42"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "FourCycles42"
+roots = ["Base42", "Bound42", "Graph42", "Count42", "Join42", "Parity42", "Pair42", "Cycle42", "Block42", "Partition42", "Tree42", "Rename42", "Glue42", "Cuts42", "Bundle42", "Atom42", "Local42", "Pack42", "Size42", "Tally42", "Build42", "Sharp42", "Iso42", "Invariant42", "Classes42", "Result42", "Forest42", "Branch42", "Arm42", "Arms42", "Theta42", "PathCount42", "Decompose42", "Main42", "Interface42", "Walk42", "Original42", "Rotate42", "FourCycles42"]
